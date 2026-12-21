@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Cronograma y Gantt · COBIT® 2019</title>
+  <link rel="icon" href="assets/images/marca.svg">
+  <link rel="stylesheet" href="assets/css/utilidades.css">
+  <link rel="stylesheet" href="assets/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/auditoria.css">
+  <link rel="stylesheet" href="assets/css/roles.css">
+  <link rel="stylesheet" href="assets/css/interfaz.css">
+  <script defer src="config.js"></script>
+  <script defer src="assets/vendor/supabase.js"></script>
+  <script defer src="assets/vendor/fullcalendar.js"></script>
+  <script defer src="assets/vendor/chart.umd.js"></script>
+  <script defer src="assets/vendor/jspdf.js"></script>
+  <script defer src="assets/vendor/autotable.js"></script>
+  <script defer src="assets/vendor/sweetalert2.js"></script>
+  <script defer src="assets/js/rutas.js"></script>
+  <script defer src="assets/js/modelo.js"></script>
+  <script defer src="assets/js/alcance.js"></script>
+  <script defer src="assets/js/fechas.js"></script>
+  <script defer src="assets/js/dominios.js"></script>
+  <script defer src="assets/js/evaluacion.js"></script>
+  <script defer src="assets/js/borradores.js"></script>
+  <script defer src="assets/js/asignacion.js"></script>
+  <script defer src="assets/js/navegacion.js"></script>
+  <script defer src="assets/js/consultas.js"></script>
+  <script defer src="assets/js/institucion.js"></script>
+  <script defer src="assets/js/cronograma.js"></script>
+  <script defer src="assets/js/seguimiento.js"></script>
+  <script defer src="assets/js/acta.js"></script>
+  <script defer src="assets/js/informes.js"></script>
+  <script defer src="assets/js/interfaz.js"></script>
+  <script defer src="assets/js/sesion.js"></script>
+  <script defer src="assets/js/repositorio.js"></script>
+  <script defer src="assets/js/panel.js"></script>
+  <script defer src="assets/js/auditorias.js"></script>
+  <script defer src="assets/js/actividades.js"></script>
+  <script defer src="assets/js/usuarios.js"></script>
+  <script defer src="assets/js/eventos.js"></script>
+</head>
+<body class="roles-overlay bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+  <div id="inicio-carga" role="status">Abriendo COBIT® 2019…</div>
+  <noscript>Activa JavaScript para utilizar la plataforma.</noscript>
+  <!-- Plantilla de esta sección. Los marcadores se completan desde assets/js. -->
+  <script type="text/x-template" id="vista">
+<section id="view-sec2" class="workspace-view hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">BLOQUE A · SECCIÓN 3</span>
+              <h1 class="text-lg font-extrabold mt-1">3. Cronograma y diagrama de Gantt</h1>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Defina las fases y agregue actividades; visualícelas en el calendario y el Gantt. Gestione su avance en Seguimiento (Scrum).</p>
+            </div>
+            <button type="button" onclick="window.openChangelogModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition">
+              <i class="fa-solid fa-clock-rotate-left text-amber-500"></i>
+              <span>Bitácora de Cambios (<span id="changelog-badge">0</span>)</span>
+            </button>
+          </div>
+
+          <!-- Fechas Globales -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Fecha Inicio Auditoría <span class="text-rose-500">*</span></label>
+              <input type="date" id="sched-global-start" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Fecha Fin Auditoría <span class="text-rose-500">*</span></label>
+              <input type="date" id="sched-global-end" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <span class="text-[10px] font-bold uppercase text-slate-400 block">Duración Hábil Validada</span>
+              <span id="sched-working-days-lbl" class="text-sm font-extrabold font-mono text-indigo-600 dark:text-indigo-400">0 días hábiles</span>
+            </div>
+            <button type="button" onclick="window.applyGlobalScheduleDates()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
+              <i class="fa-solid fa-calendar-check mr-1"></i> Actualizar Período
+            </button>
+          </div>
+          <p id="sched-date-error" class="text-xs text-rose-600 dark:text-rose-400 font-semibold hidden"></p>
+
+          <div id="phases-config-grid" hidden></div>
+        </div>
+
+        <div class="planning-panel bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+          <div class="planning-head"><div><span class="planning-kicker">Planificación de auditoría</span><h2 class="planning-title">Fases y actividades</h2><p class="planning-subtitle">Organiza el trabajo de cada fase y consulta las actividades en el calendario.</p></div></div>
+          <div class="flex flex-wrap items-center justify-between gap-3"><div id="planning-summary" class="planning-summary"></div><button type="button" onclick="window.addCustomPhase()" class="planning-primary">＋ Agregar fase</button></div><div id="activities-by-phase"></div>
+          <div class="calendar-panel"><div class="calendar-heading"><div><h3>Calendario de actividades</h3><p>Selecciona un día para añadir una actividad o una tarjeta para editarla.</p></div><span class="calendar-filter" id="calendar-filter-label">Mostrando todas las fases</span></div><div class="calendar-scroll"><div id="audit-calendar"></div></div></div>
+        </div>
+
+        <!-- Diagrama de Gantt (Días Hábiles) -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold flex items-center gap-2">
+                <i class="fa-solid fa-chart-gantt text-emerald-600"></i> Timeline / Diagrama de Gantt (Días Hábiles)
+              </h2>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Escala en días hábiles agrupados por semanas calendario (lunes a domingo); los fines de semana y feriados no ocupan espacio.</p>
+            </div>
+            <div id="gantt-legend-bar" class="flex flex-wrap items-center gap-3 text-[11px] font-semibold"></div>
+          </div>
+
+          <div id="gantt-wrapper" class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50"></div>
+        </div>
+
+        <!-- Flujo Secuencial de 4 Botones: Validar -> Descargar PDF -> Subir PDF -> Iniciar Evaluación -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-indigo-500/30 p-5 shadow-xs space-y-4">
+          <div class="flex items-center gap-3.5">
+            <div id="acta-status-icon-box" class="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-file-signature text-lg"></i>
+            </div>
+            <div>
+              <h3 id="acta-status-title" class="text-sm font-bold">Paso 1: Valide la Información del Cronograma</h3>
+              <p id="acta-status-desc" class="text-xs text-slate-500 dark:text-slate-400">Verifique fechas y cobertura semanal para habilitar la descarga del PDF con Gantt y Scrum, luego súbalo firmado para iniciar en EDM01.</p>
+            </div>
+          </div>
+
+          <div id="schedule-validation-feedback" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <!-- Botón 1: VALIDAR INFORMACIÓN -->
+            <button type="button" id="btn-validate-schedule" onclick="window.validateFullSchedule()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold shadow-xs transition">
+              <i class="fa-solid fa-clipboard-check"></i>
+              <span>1. VALIDAR INFORMACIÓN</span>
+            </button>
+
+            <!-- Botón 2: DESCARGAR PDF -->
+            <button type="button" id="btn-download-acta-pdf" onclick="window.generateActaCronogramaPdf()" disabled class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:bg-slate-200 dark:disabled:bg-slate-800/60 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs font-extrabold transition">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>2. DESCARGAR PDF</span>
+            </button>
+
+            <!-- Botón 3: SUBIR PDF -->
+            <label id="lbl-upload-acta-pdf" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition opacity-45 pointer-events-none cursor-not-allowed">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span id="acta-upload-btn-text">3. SUBIR PDF</span>
+              <input type="file" id="input-acta-firmada" accept=".pdf,.png,.jpg,.jpeg" disabled class="hidden" />
+            </label>
+
+            <!-- Botón 4: INICIAR EVALUACIÓN -->
+            <button type="button" id="btn-go-edm01" onclick="window.startEvaluation()" disabled class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 dark:disabled:bg-slate-800/60 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs font-extrabold transition">
+          <span>4. INICIAR EVALUACIÓN</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+  </script>
+</body>
+</html>

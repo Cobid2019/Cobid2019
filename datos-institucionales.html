@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Datos institucionales · COBIT® 2019</title>
+  <link rel="icon" href="assets/images/marca.svg">
+  <link rel="stylesheet" href="assets/css/utilidades.css">
+  <link rel="stylesheet" href="assets/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/auditoria.css">
+  <link rel="stylesheet" href="assets/css/roles.css">
+  <link rel="stylesheet" href="assets/css/interfaz.css">
+  <script defer src="config.js"></script>
+  <script defer src="assets/vendor/supabase.js"></script>
+  <script defer src="assets/vendor/fullcalendar.js"></script>
+  <script defer src="assets/vendor/chart.umd.js"></script>
+  <script defer src="assets/vendor/jspdf.js"></script>
+  <script defer src="assets/vendor/autotable.js"></script>
+  <script defer src="assets/vendor/sweetalert2.js"></script>
+  <script defer src="assets/js/rutas.js"></script>
+  <script defer src="assets/js/modelo.js"></script>
+  <script defer src="assets/js/alcance.js"></script>
+  <script defer src="assets/js/fechas.js"></script>
+  <script defer src="assets/js/dominios.js"></script>
+  <script defer src="assets/js/evaluacion.js"></script>
+  <script defer src="assets/js/borradores.js"></script>
+  <script defer src="assets/js/asignacion.js"></script>
+  <script defer src="assets/js/navegacion.js"></script>
+  <script defer src="assets/js/consultas.js"></script>
+  <script defer src="assets/js/institucion.js"></script>
+  <script defer src="assets/js/cronograma.js"></script>
+  <script defer src="assets/js/seguimiento.js"></script>
+  <script defer src="assets/js/acta.js"></script>
+  <script defer src="assets/js/informes.js"></script>
+  <script defer src="assets/js/interfaz.js"></script>
+  <script defer src="assets/js/sesion.js"></script>
+  <script defer src="assets/js/repositorio.js"></script>
+  <script defer src="assets/js/panel.js"></script>
+  <script defer src="assets/js/auditorias.js"></script>
+  <script defer src="assets/js/actividades.js"></script>
+  <script defer src="assets/js/usuarios.js"></script>
+  <script defer src="assets/js/eventos.js"></script>
+</head>
+<body class="roles-overlay bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+  <div id="inicio-carga" role="status">Abriendo COBIT® 2019…</div>
+  <noscript>Activa JavaScript para utilizar la plataforma.</noscript>
+  <!-- Plantilla de esta sección. Los marcadores se completan desde assets/js. -->
+  <script type="text/x-template" id="vista">
+<section id="view-sec1" class="workspace-view space-y-5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">BLOQUE A · SECCIÓN 2</span>
+              <h1 class="text-lg sm:text-xl font-extrabold mt-1">2. Datos Institucionales</h1>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Ingrese la información de la empresa auditada, fechas hábiles, modalidad auditora y documentación inicial.</p>
+            </div>
+          </div>
+
+          <form id="form-sec-1" class="mt-5 space-y-6" novalidate>
+            <!-- 1.1 Identificación Institucional -->
+            <div>
+              <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-building"></i> 1.1 Identificación Institucional, Área y Fechas
+              </h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="md:col-span-2 lg:col-span-3 rounded-xl border border-indigo-200 dark:border-slate-700 bg-indigo-50 dark:bg-slate-800 p-3 space-y-2">
+                  <label class="flex items-start gap-2 text-xs"><input id="privacy-reviewed" type="checkbox" class="mt-0.5"/><span>He verificado la base legal, necesidad y finalidad de las consultas y he informado al titular cuando corresponda.</span></label>
+                  <p class="text-xs text-slate-600 dark:text-slate-300">Invoka recibe el RUC o la cédula consultada y devuelve los datos necesarios. No guardamos el número de cédula. La marca no sustituye el consentimiento cuando sea necesario. <a href="https://www.spdp.gob.ec/" target="_blank" rel="noopener noreferrer" class="underline text-indigo-600">Protección de datos personales</a>.</p>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">RUC Ecuatoriano (13 dígitos) <span class="text-rose-500">*</span></label>
+                  <input type="text" id="ent-ruc" maxlength="13" inputmode="numeric" placeholder="Ej. 1791234567001" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <button id="btn-consultar-ruc" type="button" class="mt-2 px-3 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs disabled:opacity-50"><i class="fa-solid fa-magnifying-glass mr-1"></i> Consultar RUC</button>
+                  <p id="ruc-status" role="status" aria-live="polite" class="text-xs mt-2 text-slate-600 dark:text-slate-300"></p>
+                  <p id="msg-ent-ruc" class="text-[11px] text-slate-500 mt-1">13 dígitos; confirma el registro mediante la consulta.</p>
+                  <a href="https://srienlinea.sri.gob.ec/sri-enlinea/SriRucWeb/ConsultaRuc/Consultas/consultaRuc" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 text-[11px] font-semibold text-indigo-600 underline">Consultar RUC en el portal del SRI</a>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Nombre / Razón Social de la Empresa <span class="text-rose-500">*</span></label>
+                  <input type="text" id="ent-nombre" placeholder="Ej. Corporación Tecnológica del Ecuador S.A." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div id="ent-ruc-meta" class="md:col-span-2 lg:col-span-3 rounded-xl border border-slate-200 dark:border-slate-700 p-3 space-y-2" hidden>
+                  <h3 class="text-xs font-bold">Información tributaria consultada</h3>
+                  <dl class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"><div><dt class="opacity-70">Tipo de contribuyente</dt><dd id="ent-ruc-tipo">—</dd></div><div><dt class="opacity-70">Estado</dt><dd id="ent-ruc-estado">—</dd></div><div><dt class="opacity-70">Régimen</dt><dd id="ent-ruc-regimen">—</dd></div><div><dt class="opacity-70">Nombre comercial</dt><dd id="ent-ruc-comercial">—</dd></div><div class="sm:col-span-2"><dt class="opacity-70">Dirección registrada de matriz</dt><dd id="ent-ruc-direccion">—</dd></div></dl>
+                  <p class="text-[11px] opacity-70">Verifica los datos. El tipo tributario no determina la clasificación institucional, ni el domicilio necesariamente el lugar de la auditoría.</p>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Tipo de Entidad <span class="text-rose-500">*</span></label>
+                  <select id="ent-tipo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="">Seleccione tipo...</option>
+                    <option value="Pública">Pública</option>
+                    <option value="Privada">Privada</option>
+                    <option value="Mixta">Mixta</option>
+                    <option value="Financiera">Financiera</option>
+                    <option value="Educativa">Educativa</option>
+                  </select>
+                  <p class="text-[11px] text-slate-500 mt-1">Clasificación conservada desde la creación de la auditoría.</p>
+                </div>
+
+                <div><label for="ent-sector" class="block text-xs font-semibold mb-1">Sector o actividad de la organización <span class="text-rose-500">*</span></label><select id="ent-sector" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"><option value="">Seleccione sector...</option><option>Gobierno y administración pública</option><option>Educación</option><option>Industria y manufactura</option><option>Servicios financieros</option><option>Salud</option><option>Comercio</option><option>Tecnología y telecomunicaciones</option><option>Servicios profesionales</option><option>Transporte y logística</option><option>Energía y recursos naturales</option><option>Agropecuario</option><option>Organización sin fines de lucro</option><option>Otro</option></select></div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Área Auditada <span class="text-rose-500">*</span></label>
+                  <select id="ent-area" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500"><option value="TICs">TICs</option></select>
+                </div>
+
+                <div id="wrap-ent-otra-area" class="hidden">
+                  <label class="block text-xs font-semibold mb-1">Especifique Otra Área <span class="text-rose-500">*</span></label>
+                  <input type="text" id="ent-otra-area" placeholder="Ej. Departamento de Cumplimiento" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+
+
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Nombre del Encargado / Gerente <span class="text-rose-500">*</span></label>
+                  <input type="text" id="ent-gerente" placeholder="Ej. Ing. Carlos Mendoza" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Cargo del Encargado <span class="text-rose-500">*</span></label>
+                  <input type="text" id="ent-cargo" placeholder="Ej. Gerente de Tecnología" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Correo Corporativo <span class="text-rose-500">*</span></label>
+                  <input type="email" id="ent-email" placeholder="gerencia@entidad.gob.ec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div>
+                  <label for="ent-tamano" class="block text-xs font-semibold mb-1">Tamaño de la organización <span class="text-rose-500">*</span></label>
+                  <select id="ent-tamano" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"><option value="">Seleccione...</option><option>Micro</option><option>Pequeña</option><option>Mediana</option><option>Grande</option></select>
+                </div>
+                <div>
+                  <label for="ent-lugar" class="block text-xs font-semibold mb-1">Lugar de auditoría <span class="text-rose-500">*</span></label>
+                  <input type="text" id="ent-lugar" placeholder="Ciudad, sede o dirección" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500"/>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Fecha Inicio Auditoría (Día Hábil) <span class="text-rose-500">*</span></label>
+                  <input type="date" id="ent-fecha-inicio" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Fecha Fin Auditoría (Mín. 10 días hábiles) <span class="text-rose-500">*</span></label>
+                  <input type="date" id="ent-fecha-fin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+
+                <div class="md:col-span-2 lg:col-span-3">
+                  <label class="block text-xs font-semibold mb-1">Alcance General de la Auditoría COBIT 2019 <span class="text-rose-500">*</span></label>
+                  <textarea id="ent-alcance" rows="2" placeholder="Describa los procesos, sistemas e infraestructura incluidos en la auditoría..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-slate-200 dark:border-slate-800 space-y-3">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-600">Tamaño y objetivos de la auditoría</h2>
+              <div class="grid md:grid-cols-2 gap-3"><div class="rounded-xl bg-slate-50 border border-slate-200 p-3"><span class="block text-xs text-slate-500">Días hábiles estimados</span><strong id="entity-working-days">—</strong></div><div class="rounded-xl bg-slate-50 border border-slate-200 p-3"><span class="block text-xs text-slate-500">Semanas de trabajo (equivalentes y calendario)</span><strong id="entity-working-weeks">—</strong><p class="text-[10px] text-slate-500 mt-1">Equivalente = días hábiles ÷ 5. Calendario = semanas con al menos un día hábil.</p></div></div>
+              <p id="size-advice" class="text-xs text-slate-500">Los plazos y objetivos sugeridos son orientativos. El auditor debe ajustarlos al alcance, los riesgos y los recursos disponibles.</p><button type="button" onclick="window.applySuggestedDeadline()" class="px-3 py-2 rounded-lg border border-indigo-300 text-indigo-700 text-xs font-bold">Aplicar plazo orientativo</button><p class="text-xs text-slate-500">Para orientar la selección de tamaño en Ecuador, consulta la <a class="underline text-indigo-600" href="https://www.ecuadorencifras.gob.ec/documentos/web-inec/Estadisticas_Economicas/Encuesta_Estructural_Empresarial/2024/2024_ENESEM_Boletin_tecnico.pdf#page=14" target="_blank" rel="noopener noreferrer">clasificación de empresas del INEC</a>.</p>
+              <div class="rounded-xl border border-indigo-200 dark:border-slate-700 p-3 space-y-2">
+                <h3 class="text-sm font-bold">Principios de gobierno y factores de diseño</h3>
+                <p class="text-xs">Los seis principios de gobierno COBIT 2019 son transversales: valor para las partes interesadas, enfoque holístico, gobierno dinámico, gobierno distinto de gestión, adaptación a la empresa y cobertura integral de extremo a extremo.</p>
+                <div class="grid sm:grid-cols-3 gap-3 text-xs">
+                  <label>Perfil de riesgo<select id="scope-risk" class="w-full p-2 rounded-lg border bg-white text-slate-900"><option>Por evaluar</option><option>Moderado</option><option>Alto</option></select></label>
+                  <label>Rol de TI<select id="scope-ti" class="w-full p-2 rounded-lg border bg-white text-slate-900"><option>Por evaluar</option><option>Soporte</option><option>Crítico</option><option>Estratégico</option></select></label>
+                  <label>Exigencia de cumplimiento<select id="scope-compliance" class="w-full p-2 rounded-lg border bg-white text-slate-900"><option>Por evaluar</option><option>Ordinario</option><option>Alto</option></select></label>
+                </div>
+                <label class="block text-xs">Justificación del alcance<textarea id="scope-note" rows="2" class="mt-1 w-full p-2 rounded-lg border bg-white text-slate-900" placeholder="Riesgos, alcance y motivos de inclusión o exclusión"></textarea></label>
+                <p class="text-xs">Propuesta editable basada en tamaño, sector, tipo, modalidad y factores; no es una puntuación oficial de ISACA. Revisa y confirma los objetivos antes de guardar.</p>
+              </div>
+              <details open class="rounded-xl border border-slate-200 p-3"><summary class="cursor-pointer font-bold text-sm">Seleccionar objetivos a evaluar <span id="scope-count"></span></summary><p class="text-xs text-slate-500 my-2">Ordenados por prioridad orientativa según los factores. La evaluación conserva el orden de los dominios COBIT.</p><div class="flex flex-wrap gap-2 mb-3"><button type="button" onclick="window.applySizeSuggestion()" class="px-3 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold">Aplicar propuesta por factores</button><button type="button" onclick="window.selectAllScope()" class="px-3 py-2 rounded-lg border border-indigo-300 text-indigo-700 text-xs font-bold">Seleccionar los 40</button></div><div id="scope-objectives" class="grid sm:grid-cols-2 gap-2 max-h-80 overflow-auto"></div></details>
+            </div>
+
+            <!-- 1.2 Modalidad de Participación Auditora -->
+            <div class="pt-5 border-t border-slate-200 dark:border-slate-800">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-user-tie"></i> 1.2 Modalidad de Participación Auditora
+              </h2>
+
+              <p class="text-xs text-slate-500 mb-2">Selecciona la modalidad. Se conservará al guardar los Datos Institucionales.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                <label class="cursor-pointer">
+                  <input type="radio" name="aud-modalidad" value="Auditoría Interna" class="peer sr-only" />
+                  <div class="p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 peer-checked:border-indigo-600 peer-checked:bg-indigo-50/70 dark:peer-checked:bg-indigo-950/50 transition">
+                    <div class="font-bold text-xs flex items-center gap-2"><i class="fa-solid fa-building-user text-indigo-600"></i> Auditoría Interna</div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Ejecutada por la Unidad de Auditoría Interna institucional.</p>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="aud-modalidad" value="Auditoría Externa" class="peer sr-only" />
+                  <div class="p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 peer-checked:border-indigo-600 peer-checked:bg-indigo-50/70 dark:peer-checked:bg-indigo-950/50 transition">
+                    <div class="font-bold text-xs flex items-center gap-2"><i class="fa-solid fa-briefcase text-sky-600"></i> Auditoría Externa</div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Ejecutada por firma auditora independiente o consultor externo.</p>
+                  </div>
+                </label>
+              </div>
+
+              <div id="aud-common-panel" hidden class="rounded-xl border border-indigo-200 dark:border-slate-700 bg-indigo-50 dark:bg-slate-800 p-3 mb-4 space-y-3">
+                <div id="aud-assign-wrap" hidden class="rounded-lg border border-indigo-300 p-3">
+                  <label for="aud-assign-owner" class="block text-xs font-bold mb-2">Asignar auditor responsable (administrador)</label>
+                  <div class="flex flex-wrap gap-2"><select id="aud-assign-owner" class="flex-1 p-2 rounded-lg border bg-white text-slate-900"></select><button type="button" id="aud-assign-btn" onclick="window.rbAssignInstitutionalAuditor()" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold">Asignar auditor</button></div>
+                </div>
+                <h3 class="text-sm font-bold text-indigo-700 dark:text-indigo-300">Consulta de cédula del auditor responsable</h3>
+                <p class="text-xs">Cuenta asignada: <strong id="aud-cuenta-asignada">—</strong>. Consulta únicamente la cédula de ese auditor con autorización. No cambia sus roles ni su cuenta.</p>
+                <div class="flex flex-wrap gap-2 items-end">
+                  <div class="flex-1 min-w-[180px]"><label for="ent-cedula" class="block text-xs font-semibold mb-1">Cédula del auditor (10 dígitos)</label><input type="text" id="ent-cedula" maxlength="10" inputmode="numeric" autocomplete="off" placeholder="Ingrese cédula" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm" /></div>
+                  <button type="button" id="btn-consultar-cedula" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold disabled:opacity-50"><i class="fa-solid fa-magnifying-glass mr-1"></i> Consultar auditor</button>
+                </div>
+                <label class="block text-xs font-semibold">Nombre completo consultado<input id="aud-nombre-consultado" readonly placeholder="Nombre devuelto por Invoka" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" /></label>
+                <label class="flex gap-2 items-start text-xs"><input type="checkbox" id="aud-confirmar-nombre" disabled class="mt-0.5"/>Confirmo que el nombre consultado corresponde al auditor asignado. Se aplicará al guardar los datos institucionales.</label>
+                <p id="cedula-status" role="status" aria-live="polite" class="text-xs"></p>
+              </div>
+              <div id="modalidad-panels-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- Panel Auditoría Interna -->
+                <div id="panel-aud-interna" class="p-4 rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-3">
+                  <h3 class="text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-2">
+                    <i class="fa-solid fa-id-badge"></i> Equipo de Auditoría Interna
+                  </h3>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-semibold mb-1">Unidad Interna <span class="text-rose-500">*</span></label>
+                      <input type="text" id="aud-int-unidad" placeholder="Ej. Dirección de Auditoría Interna" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold mb-1">Auditor Líder Interno <span class="text-rose-500">*</span></label>
+                      <input type="text" id="aud-int-lider" readonly placeholder="Auditor asignado en Supabase" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold mb-1">Código / Credencial <span class="text-rose-500">*</span></label>
+                      <input type="text" id="aud-int-codigo" placeholder="Ej. UAI-2026-019" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                    <div class="sm:col-span-2 space-y-2">
+                      <div class="flex items-center justify-between">
+                        <label class="block text-[11px] font-semibold">Ayudantes asignados a la auditoría <span class="text-rose-500">*</span></label>
+                        <button type="button" onclick="window.rbNavigatePanel('team')" class="px-2.5 py-1 rounded-lg border border-indigo-300 text-indigo-700 text-xs font-bold">Gestionar equipo</button>
+                      </div>
+                      <div id="int-members-list" class="space-y-2"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel Auditoría Externa -->
+                <div id="panel-aud-externa" class="p-4 rounded-2xl border border-sky-200 dark:border-sky-900 bg-sky-50/30 dark:bg-sky-950/20 space-y-3">
+                  <h3 class="text-xs font-bold text-sky-700 dark:text-sky-300 flex items-center gap-2">
+                    <i class="fa-solid fa-building-shield"></i> Firma Auditora Externa
+                  </h3>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-semibold mb-1">Firma Auditora Externa <span class="text-rose-500">*</span></label>
+                      <input type="text" id="aud-ext-firma" placeholder="Ej. AuditTech & Governance Cía. Ltda." class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold mb-1">RUC de la Firma <span class="text-rose-500">*</span></label>
+                      <input type="text" id="aud-ext-ruc" maxlength="13" inputmode="numeric" placeholder="Ej. 1792345678001" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold mb-1">Socio / Auditor Líder Externo <span class="text-rose-500">*</span></label>
+                      <input type="text" id="aud-ext-lider" readonly placeholder="Auditor asignado en Supabase" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-semibold mb-1">Registro Profesional (CPA / CISA) <span class="text-rose-500">*</span></label>
+                      <input type="text" id="aud-ext-registro" placeholder="Ej. CISA-219048" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label class="block text-[11px] font-semibold mb-1">N.º de Contrato / Orden de Servicio <span class="text-rose-500">*</span></label>
+                      <input type="text" id="aud-ext-contrato" placeholder="Ej. CONT-AUD-TI-2026-004" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500" />
+                    </div>
+                    <div class="sm:col-span-2 space-y-2">
+                      <div class="flex items-center justify-between">
+                        <label class="block text-[11px] font-semibold">Ayudantes asignados a la auditoría <span class="text-rose-500">*</span></label>
+                        <button type="button" onclick="window.rbNavigatePanel('team')" class="px-2.5 py-1 rounded-lg border border-indigo-300 text-indigo-700 text-xs font-bold">Gestionar equipo</button>
+                      </div>
+                      <div id="ext-members-list" class="space-y-2"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1.3 Cargar Documentación Inicial de Respaldo -->
+            <div class="pt-5 border-t border-slate-200 dark:border-slate-800">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-2">
+                    <i class="fa-solid fa-folder-open"></i> 1.3 Cargar Documentación Inicial de Respaldo
+                  </h2>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Formatos permitidos: <strong>.pdf, .docx, .xlsx, .png, .jpg</strong>. Máximo 25 MB por archivo.</p>
+                </div>
+                <span id="docs-progress-pill" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-slate-100 dark:bg-slate-800 text-indigo-600 dark:text-indigo-400">0 / 2 Cargados</span>
+              </div>
+
+              <div id="initial-docs-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p class="text-xs text-slate-500 dark:text-slate-400">Complete todos los campos obligatorios (<span class="text-rose-500 font-bold">*</span>) para desbloquear el Cronograma Scrum & Gantt.</p>
+              <button type="submit" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-500/20 transition">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Validar Datos y Continuar al Cronograma</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+  </script>
+</body>
+</html>

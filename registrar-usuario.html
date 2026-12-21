@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Registrar usuario · COBIT® 2019</title>
+  <link rel="icon" href="assets/images/marca.svg">
+  <link rel="stylesheet" href="assets/css/utilidades.css">
+  <link rel="stylesheet" href="assets/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/auditoria.css">
+  <link rel="stylesheet" href="assets/css/roles.css">
+  <link rel="stylesheet" href="assets/css/interfaz.css">
+  <script defer src="config.js"></script>
+  <script defer src="assets/vendor/supabase.js"></script>
+  <script defer src="assets/vendor/fullcalendar.js"></script>
+  <script defer src="assets/vendor/chart.umd.js"></script>
+  <script defer src="assets/vendor/jspdf.js"></script>
+  <script defer src="assets/vendor/autotable.js"></script>
+  <script defer src="assets/vendor/sweetalert2.js"></script>
+  <script defer src="assets/js/rutas.js"></script>
+  <script defer src="assets/js/modelo.js"></script>
+  <script defer src="assets/js/alcance.js"></script>
+  <script defer src="assets/js/fechas.js"></script>
+  <script defer src="assets/js/dominios.js"></script>
+  <script defer src="assets/js/evaluacion.js"></script>
+  <script defer src="assets/js/borradores.js"></script>
+  <script defer src="assets/js/asignacion.js"></script>
+  <script defer src="assets/js/navegacion.js"></script>
+  <script defer src="assets/js/consultas.js"></script>
+  <script defer src="assets/js/institucion.js"></script>
+  <script defer src="assets/js/cronograma.js"></script>
+  <script defer src="assets/js/seguimiento.js"></script>
+  <script defer src="assets/js/acta.js"></script>
+  <script defer src="assets/js/informes.js"></script>
+  <script defer src="assets/js/interfaz.js"></script>
+  <script defer src="assets/js/sesion.js"></script>
+  <script defer src="assets/js/repositorio.js"></script>
+  <script defer src="assets/js/panel.js"></script>
+  <script defer src="assets/js/auditorias.js"></script>
+  <script defer src="assets/js/actividades.js"></script>
+  <script defer src="assets/js/usuarios.js"></script>
+  <script defer src="assets/js/eventos.js"></script>
+</head>
+<body class="roles-overlay bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+  <div id="inicio-carga" role="status">Abriendo COBIT® 2019…</div>
+  <noscript>Activa JavaScript para utilizar la plataforma.</noscript>
+  <!-- Plantilla de esta sección. Los marcadores se completan desde assets/js. -->
+  <script type="text/x-template" id="vista">
+<section class="rb-panel rb-account-panel">
+<h2>Datos del nuevo usuario</h2>
+<form class="rb-form-grid" data-form="register-user">
+<label class="rb-label full">Nombre completo<input name="nombre" required minlength="2" maxlength="150" autocomplete="off" placeholder="Nombre y apellidos"></label>
+<label class="rb-label">Correo electrónico<input type="email" name="email" required maxlength="254" autocomplete="off" placeholder="usuario@ejemplo.com"></label>
+<label class="rb-label">Rol<select name="rol" required><option value="">Seleccionar rol…</option><option value="auditor">Auditor</option><option value="ayudante">Ayudante de auditoría</option></select></label>
+<label class="rb-label">Contraseña inicial<input type="password" name="password" required minlength="12" maxlength="72" autocomplete="new-password" placeholder="Mínimo 12 caracteres"></label>
+<label class="rb-label">Confirmar contraseña<input type="password" name="confirmation" required minlength="12" maxlength="72" autocomplete="new-password" placeholder="Repite la contraseña"></label>
+<div class="rb-notice full"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+<div>La cuenta se activará sin enviar correo. Entrega la contraseña inicial en privado; el usuario puede cambiarla en Mi cuenta. Usa una contraseña distinta para cada persona.</div></div>
+<div class="rb-form-actions">
+<button type="button" class="rb-btn" data-action="tab" data-id="users">Cancelar</button>
+<button class="rb-btn primary" type="submit"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Crear usuario</button></div></form></section>
+  </script>
+</body>
+</html>

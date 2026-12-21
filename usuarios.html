@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Gestión de usuarios · COBIT® 2019</title>
+  <link rel="icon" href="assets/images/marca.svg">
+  <link rel="stylesheet" href="assets/css/utilidades.css">
+  <link rel="stylesheet" href="assets/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/auditoria.css">
+  <link rel="stylesheet" href="assets/css/roles.css">
+  <link rel="stylesheet" href="assets/css/interfaz.css">
+  <script defer src="config.js"></script>
+  <script defer src="assets/vendor/supabase.js"></script>
+  <script defer src="assets/vendor/fullcalendar.js"></script>
+  <script defer src="assets/vendor/chart.umd.js"></script>
+  <script defer src="assets/vendor/jspdf.js"></script>
+  <script defer src="assets/vendor/autotable.js"></script>
+  <script defer src="assets/vendor/sweetalert2.js"></script>
+  <script defer src="assets/js/rutas.js"></script>
+  <script defer src="assets/js/modelo.js"></script>
+  <script defer src="assets/js/alcance.js"></script>
+  <script defer src="assets/js/fechas.js"></script>
+  <script defer src="assets/js/dominios.js"></script>
+  <script defer src="assets/js/evaluacion.js"></script>
+  <script defer src="assets/js/borradores.js"></script>
+  <script defer src="assets/js/asignacion.js"></script>
+  <script defer src="assets/js/navegacion.js"></script>
+  <script defer src="assets/js/consultas.js"></script>
+  <script defer src="assets/js/institucion.js"></script>
+  <script defer src="assets/js/cronograma.js"></script>
+  <script defer src="assets/js/seguimiento.js"></script>
+  <script defer src="assets/js/acta.js"></script>
+  <script defer src="assets/js/informes.js"></script>
+  <script defer src="assets/js/interfaz.js"></script>
+  <script defer src="assets/js/sesion.js"></script>
+  <script defer src="assets/js/repositorio.js"></script>
+  <script defer src="assets/js/panel.js"></script>
+  <script defer src="assets/js/auditorias.js"></script>
+  <script defer src="assets/js/actividades.js"></script>
+  <script defer src="assets/js/usuarios.js"></script>
+  <script defer src="assets/js/eventos.js"></script>
+</head>
+<body class="roles-overlay bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+  <div id="inicio-carga" role="status">Abriendo COBIT® 2019…</div>
+  <noscript>Activa JavaScript para utilizar la plataforma.</noscript>
+  <!-- Plantilla de esta sección. Los marcadores se completan desde assets/js. -->
+  <script type="text/x-template" id="vista">
+{{indicadores}}
+<section class="rb-panel">
+<div class="rb-actions" style="justify-content:space-between">
+<h2>Perfiles registrados</h2>
+<button type="button" class="rb-btn" data-action="tab" data-id="newuser"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Registrar usuario</button></div>
+<p class="rb-muted">Edita perfiles existentes o desactiva las cuentas que ya no deban acceder. Los nuevos usuarios se registran en la sección Registrar usuario.</p>{{perfiles}}</section>
+  </script>
+</body>
+</html>
