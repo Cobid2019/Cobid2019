@@ -186,6 +186,25 @@ async function rbFlushSave() {
   if (result && rbSavePending) return rbFlushSave();
   return result;
 }
+function rbSafeStoragePath(path) {
+  const clean = String(path || "");
+  if (
+    !clean ||
+    clean.startsWith("/") ||
+    clean.includes("\\") ||
+    clean.includes("\0") ||
+    clean.split("/").some((seg) => !seg || seg === "." || seg === "..")
+  ) {
+    throw new Error("Ruta de archivo no válida.");
+  }
+  return clean;
+}
+function rbSafePathSegment(value) {
+  const clean = String(value || "").trim();
+  if (!clean || !/^[A-Za-z0-9_-]+$/.test(clean))
+    throw new Error("Identificador de ruta no válido.");
+  return clean;
+}
 async function rbUpload(
   auditId,
   category,
@@ -212,10 +231,18 @@ async function rbUpload(
     ].includes(ext)
   )
     throw new Error("Formato no permitido.");
+  const safeAuditId = rbSafePathSegment(auditId);
+  const safeCategory = rbSafePathSegment(category);
   const path =
     category === "actividad"
-      ? auditId + "/actividades/" + activityId + "/" + rbUuid() + "." + ext
-      : auditId + "/" + category + "/" + rbUuid() + "." + ext;
+      ? safeAuditId +
+        "/actividades/" +
+        rbSafePathSegment(activityId) +
+        "/" +
+        rbUuid() +
+        "." +
+        ext
+      : safeAuditId + "/" + safeCategory + "/" + rbUuid() + "." + ext;
   await rbQuery(
     rbClient.storage
       .from("evidencias-cobit")
@@ -252,13 +279,12 @@ async function rbUpload(
 }
 async function rbDownload(url) {
   if (!String(url || "").startsWith("storage:")) return null;
-  return rbQuery(
-    rbClient.storage.from("evidencias-cobit").download(url.slice(8)),
-  );
+  const path = rbSafeStoragePath(String(url).slice(8));
+  return rbQuery(rbClient.storage.from("evidencias-cobit").download(path));
 }
 async function rbDeleteEvidence(url) {
   if (!String(url || "").startsWith("storage:")) return;
-  const path = url.slice(8);
+  const path = rbSafeStoragePath(String(url).slice(8));
   await rbQuery(rbClient.storage.from("evidencias-cobit").remove([path]));
   await rbQuery(rbClient.from("evidencias").delete().eq("ruta_archivo", path));
 }

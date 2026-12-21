@@ -10,7 +10,7 @@ function rbRenderUsers() {
       .map(
         (p) =>
           '<form class="rb-card" data-form="profile" data-id="' +
-          p.id +
+          rbEscape(p.id) +
           '"><div class="rb-grid"><label class="rb-label">Nombre<input name="nombre" required value="' +
           rbEscape(p.nombre) +
           '"></label><label class="rb-label">Rol<select name="rol">' +

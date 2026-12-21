@@ -228,15 +228,15 @@ function renderJiraBoard() {
                                   (act) => `
                           <div
                             draggable="true"
-                            ondragstart="window.onScrumDragStart(event, '${act.id}')"
+                            ondragstart="window.onScrumDragStart(event, '${objectiveEscape(act.id)}')"
                             class="cursor-grab active:cursor-grabbing p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xs hover:border-indigo-400 space-y-1.5 transition"
                           >
                             <div class="flex items-start justify-between gap-2">
-                              <span class="text-[10px] font-mono text-slate-400 flex items-center gap-1"><i class="fa-solid fa-grip-vertical"></i> ${act.priority}</span>
+                              <span class="text-[10px] font-mono text-slate-400 flex items-center gap-1"><i class="fa-solid fa-grip-vertical"></i> ${objectiveEscape(act.priority)}</span>
                             </div>
                             <p class="text-xs font-semibold leading-snug">${objectiveEscape(act.name)}</p>
-                            <div class="text-[10px] font-mono text-slate-500">${act.start} → ${act.end}</div>
-                            <label class="text-[10px] font-semibold">Estado <select aria-label="Cambiar estado de la actividad" class="text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" onchange="window.setScrumStatus('${act.id}',this.value)">${cols.map((option) => `<option value="${option}" ${act.status === option ? "selected" : ""}>${option}</option>`).join("")}</select></label>
+                            <div class="text-[10px] font-mono text-slate-500">${objectiveEscape(act.start)} → ${objectiveEscape(act.end)}</div>
+                            <label class="text-[10px] font-semibold">Estado <select aria-label="Cambiar estado de la actividad" class="text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" onchange="window.setScrumStatus('${objectiveEscape(act.id)}',this.value)">${cols.map((option) => `<option value="${objectiveEscape(option)}" ${act.status === option ? "selected" : ""}>${objectiveEscape(option)}</option>`).join("")}</select></label>
                           </div>
                         `,
                                 )
@@ -549,7 +549,7 @@ function renderDynamicGantt() {
               <div class="flex items-stretch min-h-[42px] bg-slate-50/50 dark:bg-slate-950/40">
                 <div class="w-[250px] shrink-0 pl-8 pr-3 py-1.5 border-r border-slate-200 dark:border-slate-800 flex flex-col justify-center">
                   <span class="text-[11px] font-medium text-slate-700 dark:text-slate-300 truncate" title="${rbEscape(act.name)}">↳ ${rbEscape(act.name)}</span>
-                  <span class="text-[9px] font-mono text-slate-400">${rbEscape((act.start || "").slice(5))} → ${rbEscape((act.end || "").slice(5))} · ${act.status}</span>
+                  <span class="text-[9px] font-mono text-slate-400">${rbEscape((act.start || "").slice(5))} → ${rbEscape((act.end || "").slice(5))} · ${rbEscape(act.status)}</span>
                 </div>
                 <div class="relative flex-1 flex items-center">${weekLines}
                   <div style="left: ${aLeft}px; width: ${aWidth}px;${aDays ? "" : "display:none;"}" title="${rbEscape(act.name)}" class="absolute h-6 rounded-md border ${pal.soft} px-2.5 flex items-center text-[10px] font-semibold truncate">
@@ -644,7 +644,7 @@ window.openActivityModal = async function (
   phaseSel.innerHTML = state.schedule.phases
     .map(
       (p, idx) =>
-        `<option value="${idx}">Fase ${idx + 1}: ${p.name} (${p.start} al ${p.end})</option>`,
+        `<option value="${idx}">Fase ${idx + 1}: ${objectiveEscape(p.name)} (${objectiveEscape(p.start)} al ${objectiveEscape(p.end)})</option>`,
     )
     .join("");
 
@@ -851,7 +851,7 @@ window.openChangelogModal = function () {
             <div class="py-2.5">
               <div class="flex justify-between font-bold">
                 <span class="text-indigo-600 dark:text-indigo-400">${objectiveEscape(c.item)}</span>
-                <span class="font-mono text-[10px] text-slate-400">${c.date}</span>
+                <span class="font-mono text-[10px] text-slate-400">${objectiveEscape(c.date)}</span>
               </div>
               <p class="text-slate-600 dark:text-slate-300 mt-0.5">${objectiveEscape(c.detail)}</p>
             </div>

@@ -68,7 +68,7 @@ function renderInitialDocsCards() {
                     <p class="font-semibold truncate text-indigo-600 dark:text-indigo-400">${objectiveEscape(doc.name)}</p>
                     <p class="text-[10px] text-slate-400">${doc.size} · ${doc.date}</p>
                   </div>
-                  ${doc.storageKey ? `<button type="button" onclick="window.downloadInitialDocument('${def.key}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" title="Descargar archivo"><i class="fa-solid fa-download"></i></button>` : doc.url && /^https?:\/\//i.test(doc.url) ? `<a href="${objectiveEscape(doc.url)}" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" title="Abrir archivo"><i class="fa-solid fa-up-right-from-square"></i></a>` : ""}
+                  ${doc.storageKey ? `<button type="button" onclick="window.downloadInitialDocument('${def.key}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" title="Descargar archivo"><i class="fa-solid fa-download"></i></button>` : objectiveSafeUrl(doc.url) ? `<a href="${objectiveEscape(objectiveSafeUrl(doc.url))}" target="_blank" rel="noopener noreferrer" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0" title="Abrir archivo"><i class="fa-solid fa-up-right-from-square"></i></a>` : ""}
                 </div>
               `
                   : ""

@@ -130,14 +130,14 @@ function renderSection4() {
           : 0;
         return `
                 <tr>
-                  <td class="px-3 py-2 font-mono font-bold text-indigo-600 dark:text-indigo-400">${obj.id}</td>
-                  <td class="px-3 py-2 font-mono">${obj.domainCode}</td>
-                  <td class="px-3 py-2 font-medium">${obj.name}</td>
-                  <td class="px-3 py-2 font-mono">${d.compliance === "No Aplica Justificado" ? "No aplica" : `Nivel ${d.capability}`}</td>
-                  <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${objectiveStatusLabel(d.compliance)}</span></td>
-                  <td class="px-3 py-2 font-mono font-bold">${d.compliance === "No Aplica Justificado" ? "—" : `${d.effectiveness}%`}</td>
-                  <td class="px-3 py-2 max-w-xs truncate" title="${d.evidence}">
-                    ${d.evidence}
+                  <td class="px-3 py-2 font-mono font-bold text-indigo-600 dark:text-indigo-400">${objectiveEscape(obj.id)}</td>
+                  <td class="px-3 py-2 font-mono">${objectiveEscape(obj.domainCode)}</td>
+                  <td class="px-3 py-2 font-medium">${objectiveEscape(obj.name)}</td>
+                  <td class="px-3 py-2 font-mono">${d.compliance === "No Aplica Justificado" ? "No aplica" : `Nivel ${objectiveEscape(d.capability)}`}</td>
+                  <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${objectiveEscape(objectiveStatusLabel(d.compliance))}</span></td>
+                  <td class="px-3 py-2 font-mono font-bold">${d.compliance === "No Aplica Justificado" ? "—" : `${objectiveEscape(d.effectiveness)}%`}</td>
+                  <td class="px-3 py-2 max-w-xs truncate" title="${objectiveEscape(d.evidence)}">
+                    ${objectiveEscape(d.evidence)}
                     ${d.fileName ? ` <span class="text-[10px] font-bold text-indigo-600">[Archivo]</span>` : ""}
                     ${linksCount > 0 ? ` <span class="text-[10px] font-bold text-sky-600">[${linksCount} Enlace(s)]</span>` : ""}
                   </td>

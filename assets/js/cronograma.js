@@ -352,7 +352,7 @@ window.validateFullSchedule = function () {
     if (fb) {
       fb.className =
         "p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs space-y-1";
-      fb.innerHTML = `<p class="font-extrabold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Validación con observaciones (${res.errors.length}):</p><ul class="list-disc pl-5 space-y-0.5">${res.errors.map((er) => `<li>${er}</li>`).join("")}</ul>`;
+      fb.innerHTML = `<p class="font-extrabold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Validación con observaciones (${res.errors.length}):</p><ul class="list-disc pl-5 space-y-0.5">${res.errors.map((er) => `<li>${objectiveEscape(er)}</li>`).join("")}</ul>`;
     }
     toast(
       "Corrija las observaciones del cronograma antes de descargar el PDF.",

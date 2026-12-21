@@ -107,15 +107,15 @@ function rbAuditCards(audits) {
             (helper
               ? ""
               : a.estado === "Archivada"
-              ? '<div class="rb-actions" style="margin-top:12px"><button class="rb-btn" data-action="audit-state" data-id="' + a.id + '" data-state="Borrador">Reactivar</button></div>'
+              ? '<div class="rb-actions" style="margin-top:12px"><button class="rb-btn" data-action="audit-state" data-id="' + rbEscape(a.id) + '" data-state="Borrador">Reactivar</button></div>'
               : '<div class="rb-actions" style="margin-top:12px"><button class="rb-btn primary" data-action="open" data-id="' +
-                a.id +
+                rbEscape(a.id) +
                 '">Abrir evaluación COBIT</button><button class="rb-btn" data-action="team" data-id="' +
-                a.id +
+                rbEscape(a.id) +
                 '">Equipo</button><button class="rb-btn" data-action="audit-tasks" data-id="' +
-                a.id +
+                rbEscape(a.id) +
                 '">Actividades</button><button class="rb-btn" data-action="audit-state" data-id="' +
-                a.id +
+                rbEscape(a.id) +
                 '" data-state="' +
                 'Archivada">Archivar' +
                 "</button></div>") +
@@ -229,7 +229,7 @@ function rbAuditSelector(buttons = "") {
     .map(
       (a) =>
         '<option value="' +
-        a.id +
+        rbEscape(a.id) +
         '" ' +
         (a.id === rbAuditId ? "selected" : "") +
         ">" +
@@ -280,7 +280,7 @@ async function rbRenderTeamSection(page) {
   rbEl("rb-content").innerHTML = rbView("team", {
     selector: rbAuditSelector(
       '<button data-action="open" data-id="' +
-        rbAuditId +
+        rbEscape(rbAuditId) +
         '" class="rb-btn">Abrir evaluación COBIT</button>',
     ),
     auditor: rbEscape(rbNames(audit.auditor_id)),
@@ -292,7 +292,7 @@ async function rbRenderTeamSection(page) {
               '<div class="rb-card rb-split"><div><b>' +
               rbEscape(rbNames(t.ayudante_id)) +
               '</b><p class="rb-muted">Ayudante de auditoría</p></div><button class="rb-btn danger" data-action="remove-helper" data-id="' +
-              t.ayudante_id +
+              rbEscape(t.ayudante_id) +
               '">Retirar</button></div>',
           )
           .join("")

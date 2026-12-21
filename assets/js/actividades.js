@@ -9,7 +9,7 @@ function rbBlockedPlanning() {
   rbEl("rb-content").innerHTML =
     rbAuditSelector(
       '<button class="rb-btn primary" data-action="open" data-id="' +
-        rbAuditId +
+        rbEscape(rbAuditId) +
         '">Completar Datos Institucionales</button>',
     ) +
     '<div class="rb-notice">Primero guarda todos los Datos Institucionales y asigna al auditor para continuar con las fases y actividades.</div>';
@@ -101,7 +101,7 @@ async function rbRenderTasks(page = rbPageSeq) {
     ? ""
     : rbAuditSelector(
         '<button data-action="tab" data-id="newtask" class="rb-btn primary"><i class="fa-solid fa-plus"></i> Nueva actividad</button><button data-action="schedule" data-id="' +
-          rbAuditId +
+          rbEscape(rbAuditId) +
           '" class="rb-btn">Abrir cronograma COBIT</button>',
       );
   const cards = tasks
@@ -116,7 +116,7 @@ async function rbRenderTasks(page = rbPageSeq) {
       const buttons = isHelper
         ? access
           ? '<div class="rb-card"><label class="rb-label">Observación<textarea id="rb-obs-' +
-            t.id +
+            rbEscape(t.id) +
             '">' +
             rbEscape(
               rbDraftRead("observation", t.id)?.value ??
@@ -124,17 +124,17 @@ async function rbRenderTasks(page = rbPageSeq) {
                 "",
             ) +
             '</textarea></label><div class="rb-actions" style="margin-top:8px"><button class="rb-btn" data-action="advance" data-id="' +
-            t.id +
+            rbEscape(t.id) +
             '" data-state="En Progreso">Marcar en progreso</button><button class="rb-btn primary" data-action="advance" data-id="' +
-            t.id +
+            rbEscape(t.id) +
             '" data-state="En Revisión">Enviar a revisión</button></div><form data-form="file" data-id="' +
-            t.id +
+            rbEscape(t.id) +
             '" style="margin-top:12px"><label class="rb-label">Adjuntar evidencia<input type="file" name="file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.txt,.csv"></label><button class="rb-btn" type="submit" style="margin-top:7px">Subir evidencia</button></form></div>'
           : !unlocked
             ? '<p class="rb-notice" style="margin-top:10px">Seguimiento bloqueado hasta que el auditor cargue el acta firmada.</p>'
             : '<p class="rb-muted" style="margin-top:10px">La actividad no admite nuevos avances en su estado actual.</p>'
         : '<div class="rb-actions" style="margin-top:12px"><label class="rb-label">Estado<select data-status-id="' +
-          t.id +
+          rbEscape(t.id) +
           '" ' +
           (unlocked && !["Archivada", "Finalizada"].includes(a.estado)
             ? ""
@@ -153,7 +153,7 @@ async function rbRenderTasks(page = rbPageSeq) {
             )
             .join("") +
           '</select></label><label class="rb-label">Responsable<select data-assignee-id="' +
-          t.id +
+          rbEscape(t.id) +
           '"><option value="">Sin asignar</option>' +
           rbTeams
             .filter(
@@ -167,7 +167,7 @@ async function rbRenderTasks(page = rbPageSeq) {
             .map(
               (m) =>
                 '<option value="' +
-                m.ayudante_id +
+                rbEscape(m.ayudante_id) +
                 '" ' +
                 (m.ayudante_id === t.ayudante_id ? "selected" : "") +
                 ">" +
@@ -176,7 +176,7 @@ async function rbRenderTasks(page = rbPageSeq) {
             )
             .join("") +
           '</select></label><button class="rb-btn danger" data-action="delete-task" data-id="' +
-          t.id +
+          rbEscape(t.id) +
           '">Eliminar</button></div>';
       return (
         '<article class="rb-card"><div class="rb-split"><div><div class="rb-card-title">' +
@@ -212,7 +212,7 @@ async function rbRenderTasks(page = rbPageSeq) {
           .map(
             (f) =>
               '<div class="rb-actions" style="margin-top:6px"><button class="rb-btn" data-action="download" data-id="' +
-              f.id +
+              rbEscape(f.id) +
               '">' +
               rbEscape(f.nombre_archivo) +
               "</button></div>",
