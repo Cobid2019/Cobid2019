@@ -220,6 +220,29 @@ Luego abre `http://localhost:8080/index.html` (o `login.html`).
 
 ---
 
+## Despliegue automático en GitHub Pages (GitHub Actions)
+
+Como `config.js` está excluido de Git por `.gitignore`, el repositorio incluye el workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml), que genera `config.js` automáticamente durante el despliegue usando **GitHub Secrets y Variables** y publica únicamente los archivos públicos (`*.html`, `assets/`, `comun/` y el `config.js` generado).
+
+### Pasos para activarlo en GitHub
+
+1. Ve a tu repositorio en GitHub → **Settings → Pages**.
+   - En **Build and deployment → Source**, selecciona **GitHub Actions**.
+2. Ve a **Settings → Secrets and variables → Actions**:
+   - Pestaña **Secrets** (*Repository secrets*), crea estos dos secretos obligatorios:
+     - `SUPABASE_URL`: tu origen HTTPS de Supabase (ejemplo: `https://tu-proyecto.supabase.co`, sin `/` ni rutas extra).
+     - `SUPABASE_PUBLISHABLE_KEY`: tu clave pública que inicia por `sb_publishable_` (**nunca** `service_role` ni `sb_secret_`).
+   - Pestaña **Variables** (*Repository variables*, opcionales):
+     - `REGISTRAR_USUARIO_FUNCION`: nombre real de la Edge Function de registro (si no se define, usa `registrar-usuario`).
+     - `CONSULTAR_CEDULA_FUNCION`: por defecto `consultar-cedula`.
+     - `CONSULTAR_RUC_FUNCION`: por defecto `consultar-ruc`.
+     - `FERIADOS_ADICIONALES`: opcional, fechas en formato `AAAA-MM-DD` separadas por coma o como arreglo JSON (ejemplo: `2026-11-11,2026-12-06`).
+3. Ve a la pestaña **Actions → Desplegar en GitHub Pages → Run workflow** (o haz `push` a `main`).
+
+> **Nota de seguridad:** El workflow valida estrictamente que la URL sea HTTPS de `.supabase.co`, que la clave sea `sb_publishable_` y usa `JSON.stringify()` para evitar inyecciones al generar `config.js`. Aun así, recuerda que en una app estática el navegador de cualquier visitante descargará `config.js`; la seguridad real de los datos recae en **RLS, Auth y Edge Functions** en Supabase.
+
+---
+
 ## Requisitos del backend en Supabase
 
 Según las llamadas detectadas en el código del frontend, tu proyecto Supabase debe contar con:
