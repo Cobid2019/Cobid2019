@@ -1,0 +1,441 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url(../fonts/dm-sans.woff2) format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+body,
+#roles-panel,
+#roles-gate {
+  font-family: "DM Sans", system-ui, sans-serif;
+  letter-spacing: -0.012em;
+}
+#inicio-carga {
+  padding: 3rem;
+  font-size: 16px;
+  text-align: center;
+  color: #3730a3;
+  background: #f7f8fc;
+}
+body.roles-overlay #area-privada {
+  display: none;
+}
+#area-privada {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+#roles-gate {
+  padding: 0;
+  grid-template-columns: 1fr 1fr;
+  place-items: stretch;
+  background: #fff;
+  min-height: 100%;
+  color: #14203c;
+}
+#roles-gate .login-photo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  background:
+    linear-gradient(170deg, #0b173575 20%, transparent 50%, #071539e8 100%),
+    url(../images/arquitectura.webp) 62% center/cover;
+  color: white;
+  padding: clamp(38px, 5vw, 90px);
+}
+.eyebrow {
+  font-size: 12px;
+  color: #92e8ff;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.logomarca {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: white;
+  font-size: 23px;
+  font-weight: 760;
+  letter-spacing: -0.045em;
+}
+.login-photo h2 {
+  font-size: clamp(36px, 4vw, 78px);
+  line-height: 1.07;
+  letter-spacing: -0.05em;
+  margin: 16px 0 0;
+  font-weight: 760;
+}
+.login-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 104px 36px 80px;
+  min-height: 600px;
+}
+.backlink {
+  position: absolute;
+  top: 42px;
+  left: 9%;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #566282;
+  font-weight: 600;
+}
+.backlink:hover {
+  color: #5142ea;
+}
+.login-fields {
+  width: min(100%, 410px);
+}
+.login-fields h1 {
+  font-size: clamp(32px, 3vw, 42px);
+  font-weight: 760;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+  margin: 18px 0 10px;
+}
+.login-fields > p {
+  color: #60708a;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 32px;
+}
+#rb-login-form label {
+  margin: 20px 0 8px;
+  font-size: 15px;
+}
+#roles-gate #rb-login-form input {
+  background: white;
+  height: 52px;
+  border-radius: 11px;
+  font-size: 15px;
+  padding: 12px 15px;
+  color: #182747;
+}
+#roles-gate #rb-login-form #rb-password {
+  padding-right: 48px;
+}
+#rb-login-form input::placeholder {
+  color: #7b859d;
+}
+.pw-field {
+  position: relative;
+}
+#ver-clave {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 48px;
+  font-size: 17px;
+  color: #546381;
+}
+#rb-login-form [type="submit"] {
+  height: 53px;
+  width: 100%;
+  margin: 26px 0 0;
+  font-size: 16px;
+  gap: 12px;
+}
+#rb-login-error {
+  font-size: 14px;
+  margin-top: 15px;
+}
+.rb-btn.primary {
+  border-color: transparent;
+  background: #5645e9;
+  color: white;
+  box-shadow: 0 4px 10px #4c42db20;
+}
+.rb-btn.primary:hover {
+  background: #4232cc;
+}
+.rb-top-brand .brand-icon {
+  background: url(../images/marca.svg) center/contain no-repeat;
+}
+.rb-top-brand .brand-icon i {
+  display: none;
+}
+#roles-panel .rb-sidebar {
+  background: #101d3a;
+  color: #d4e0f9;
+  border: 0;
+  padding: 19px 14px;
+}
+#roles-panel .rb-sidebar-account {
+  background: #1e3055;
+  border: 1px solid #304267;
+  color: #f5f7ff;
+  padding: 15px;
+}
+#roles-panel .rb-sidebar-account i {
+  color: #8edbff;
+}
+#roles-panel .rb-sidebar-account .rb-muted {
+  color: #c6d5f3;
+  font-size: 13px;
+}
+#roles-panel .rb-nav-group {
+  color: #99aecf;
+  letter-spacing: 0.13em;
+}
+#roles-panel .rb-nav-button {
+  color: #dee7fb;
+  font-size: 14px;
+  font-weight: 550;
+}
+#roles-panel .rb-nav-button i {
+  color: #a3b6e3;
+}
+#roles-panel .rb-nav-button.active {
+  background: #584bea;
+  color: white;
+  border-color: transparent;
+}
+#roles-panel .rb-nav-button.active i {
+  color: white;
+}
+#roles-panel .rb-nav-button:hover:not(.active) {
+  background: #263958;
+  border-color: transparent;
+}
+#roles-panel .rb-sidebar-context {
+  color: #c4d4ee;
+  border-color: #304267;
+}
+#roles-panel .rb-sidebar-context b {
+  color: white;
+}
+#roles-panel .rb-content {
+  max-width: 1440px;
+  margin: auto;
+}
+.rb-page-head h1 {
+  letter-spacing: -0.04em;
+}
+#roles-panel[data-pagina="home"] .rb-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  flex-wrap: wrap;
+  color: white;
+  background:
+    linear-gradient(90deg, #0d1a42 0%, #182958e8 46%, #192c5c44),
+    url(../images/arquitectura.webp) center 47% / cover;
+  border: 0;
+  padding: 32px;
+}
+#roles-panel[data-pagina="home"] .rb-page-head h1 {
+  color: white;
+  font-weight: 710;
+  margin: 8px 0 5px;
+  font-size: clamp(24px, 2.4vw, 39px);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+#roles-panel[data-pagina="home"] .rb-page-head p {
+  color: #dde6fe;
+  font-size: 15px;
+}
+#roles-panel[data-pagina="home"] .rb-page-head .primary {
+  background: white;
+  color: #4338ca;
+  padding: 13px 19px;
+}
+#roles-panel[data-pagina="home"] .rb-page-head .primary:hover {
+  background: #e6ecff;
+}
+.rb-stat {
+  padding: 20px;
+  box-shadow: 0 4px 12px #0a205007;
+  position: relative;
+}
+.rb-stat:after {
+  content: "\f02d";
+  font: 900 15px "Font Awesome 6 Free";
+  position: absolute;
+  right: 14px;
+  bottom: 18px;
+  background: #edeaff;
+  color: #5343dc;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+}
+.rb-stat:nth-child(2):after {
+  content: "\f017";
+  background: #e0f3ff;
+  color: #1973c4;
+}
+.rb-stat:nth-child(3):after {
+  content: "\f00c";
+  background: #dcf8ef;
+  color: #148965;
+}
+.rb-stat:nth-child(4):after {
+  content: "\f03a";
+  background: #fff2d9;
+  color: #b46b06;
+}
+.rb-stat b {
+  font-size: 32px;
+  margin-top: 6px;
+}
+.rb-stat .rb-muted {
+  font-size: 14px;
+  font-weight: 550;
+}
+.rb-panel h2 {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+#rb-panel-error:empty {
+  display: none;
+}
+.rb-label {
+  font-size: 14px;
+}
+#area-privada #tour-step-header {
+  box-shadow: 0 3px 12px #10274809;
+}
+#area-privada .workspace-view h2 {
+  letter-spacing: -0.025em;
+}
+#area-privada .workspace-view input:not([type="checkbox"], [type="radio"]),
+#area-privada .workspace-view select,
+#area-privada .workspace-view textarea {
+  font-size: 14px;
+}
+#area-privada .workspace-view label {
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  #roles-gate {
+    grid-template-columns: 1fr;
+  }
+  #roles-gate .login-photo {
+    display: none;
+  }
+  .login-body {
+    padding: 100px 25px 50px;
+  }
+  .backlink {
+    left: 25px;
+    top: 28px;
+  }
+  #roles-panel[data-pagina="home"] .rb-page-head {
+    padding: 23px;
+  }
+  .rb-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rb-stat {
+    padding: 14px;
+  }
+  .rb-stat:after {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+    bottom: 17px;
+    right: 10px;
+  }
+  .rb-stat b {
+    font-size: 26px;
+  }
+  #roles-panel .rb-content {
+    padding: 15px;
+  }
+}
+@media (max-width: 480px) {
+  .rb-top .rb-actions {
+    gap: 5px;
+  }
+  .rb-top .rb-btn:not(.rb-menu-toggle) {
+    font-size: 0;
+    gap: 0;
+    min-width: 36px;
+    height: 36px;
+  }
+  .rb-top .rb-btn i {
+    font-size: 14px;
+  }
+  .rb-top-brand {
+    gap: 7px;
+  }
+  .rb-top-brand strong {
+    white-space: nowrap;
+  }
+  .rb-stat .rb-muted {
+    font-size: 13px;
+  }
+}
+#toast-container {
+  top: auto;
+  bottom: 16px;
+  width: min(calc(100vw - 32px), 384px);
+}
+#toast-container > div {
+  pointer-events: none;
+}
+#tour-step-header > div > div:last-child {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+#tour-step-header > div > div:first-child > div:first-of-type {
+  background: url(../images/marca.svg) center/contain no-repeat;
+}
+#tour-step-header > div > div:first-child > div:first-of-type i {
+  display: none;
+}
+#sidebar-drawer {
+  max-width: 94vw;
+}
+@media (max-width: 680px) {
+  #tour-step-header {
+    padding: 10px 12px;
+  }
+  #tour-step-header > div {
+    gap: 9px;
+  }
+  #tour-step-header > div > div:first-child {
+    gap: 8px;
+    max-width: 100%;
+  }
+  #header-scope-count {
+    display: none;
+  }
+  #session-badge-box {
+    max-width: 100%;
+    padding: 4px 6px;
+    flex-wrap: wrap;
+  }
+  #tour-step-header > div > div:last-child {
+    gap: 5px;
+  }
+  #tour-step-header > div > div:last-child > button {
+    padding: 8px;
+  }
+  #session-role-pill {
+    display: none;
+  }
+  #rb-back-to-panel,
+  #rb-audit-team {
+    font-size: 11px;
+  }
+  #area-privada main {
+    padding: 10px;
+  }
+  #area-privada .workspace-view > div {
+    padding: 15px;
+  }
+  #area-privada .workspace-view input,
+  #area-privada .workspace-view select {
+    min-width: 0;
+  }
+}
