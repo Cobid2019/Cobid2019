@@ -1,0 +1,276 @@
+COBIT 2019 - FLUJO INSTITUCIONAL Y ALCANCE POR FACTORES
+========================================================
+ACTUALIZACIÓN SOBRE LA VERSIÓN RUC Y AUDITOR
+1. Conserva la carpeta anterior y copia de seguridad de la base.
+2. En el SQL Editor de TU Supabase de pruebas ejecuta íntegro
+   sql/flujo-institucional.sql. No borra datos ni crea otros usuarios.
+   Añade modalidad_auditoria, permite asignar el auditor posteriormente
+   y añade validaciones de clasificación y actividades.
+   No repitas las migraciones anteriores si ya funcionan.
+3. Extrae la carpeta nueva y copia únicamente tu config.js anterior
+   (URL de proyecto y clave publicable). Las tres Edge Functions y los
+   Secrets existentes no cambian; no es necesario volver a desplegarlos.
+4. Abre index.html directamente. Vuelve a cargar con Ctrl+F5.
+
+FLUJO
+- Nueva auditoría: pública o privada, sector, nombre provisional o RUC
+  consultado, tamaño, lugar, modalidad interna/externa y fechas.
+- Al crear se abre Datos Institucionales. Solo allí el administrador
+  asigna un auditor activo si aún no está asignado. Un auditor que crea
+  su propia auditoría conserva su UUID como propietario técnico para RLS;
+  no se muestra el campo responsable al crear. No se altera el equipo ya
+  asignado de auditorías anteriores.
+- Tipo y modalidad quedan fijos desde la creación (también en SQL).
+  Las auditorías existentes conservan su tipo y modalidad registrada.
+- Completa los datos, consulta el RUC, revisa el alcance, asigna ayudantes
+  y guarda. Hasta entonces no se permite crear/editar actividades, ni
+  acceder a la planificación. Seguimiento requiere el acta firmada.
+- Los seis principios de gobierno COBIT 2019 se consideran transversales.
+  La propuesta de objetivos es una regla académica editable, NO un
+  cálculo oficial de ISACA. Base: 16 micro/pequeña, 31 mediana y 40
+  grande. Riesgo alto o cumplimiento alto añade hasta 4 objetivos a
+  pequeña y 2 a mediana. Sector, tipo, modalidad y rol de TI modifican
+  prioridades. Se muestran razones; puedes revisar los factores,
+  aplicar la propuesta o editar las selecciones y justificar alcance.
+  Se conserva el orden original de evaluación por dominios.
+  En auditorías anteriores no se reemplaza automáticamente el alcance
+  guardado; usa Aplicar propuesta por factores si necesitas revisarlo.
+- Referencia metodológica: ISACA, COBIT 2019 Design Guide (factores de
+  diseño y ajuste del sistema de gobierno). Los pesos, umbrales y listas
+  de este proyecto son reglas propias, no requisitos normativos.
+- Borradores por usuario y auditoría en sessionStorage (misma pestaña),
+  con respaldo en memoria si el navegador no permite almacenamiento.
+  Se recuperan inputs de creación, datos institucionales, actividades y
+  observaciones de ayudante. No se almacenan números de cédula, claves,
+  contraseñas ni archivos sin subir. El borrador no equivale al guardado
+  en Supabase; revisa y valida antes de confirmar. Se elimina al guardar
+  el formulario correspondiente o al cerrar sesión.
+- Pruebas efectuadas con JavaScript y Supabase simulado. Falta comprobar
+  con las políticas RLS y el esquema del Supabase real. Si la migración
+  genera error, no continúes: conserva los datos y revisa el mensaje.
+  El navegador de pruebas local no estaba disponible.
+
+DOCUMENTACIÓN DE LA VERSIÓN ANTERIOR (solo para instalación desde cero)
+========================================================================
+
+COBIT 2019 - RUC DE EMPRESA Y CÉDULA DEL AUDITOR
+===============================================
+Versión de pruebas para tu proyecto PERSONAL de Supabase.
+Basada en la versión que incorpora roles, cronograma, equipo y cédula.
+
+INSTALACIÓN DE LAS DOS CONSULTAS (INVOKA)
+-----------------------------------------
+1. Extrae este ZIP en una carpeta nueva y conserva tu versión actual.
+   Si hiciste cambios locales después de la versión anterior, revisa
+   las diferencias antes de sustituir tus archivos. No borres datos.
+   Copia tu config.js anterior (URL y clave publicable de Supabase
+   y la ruta bright-endpoint). Si las rutas son distintas, ajusta
+   consultarCedulaFuncion y consultarRucFuncion. Por defecto los valores
+   son consultar-cedula y consultar-ruc respectivamente.
+2. En Supabase > Edge Functions > Secrets añade INVOKA_API_KEY con
+   la clave de Invoka regenerada si se expuso. Sin "Bearer" ni comillas.
+   Si ya configuraste este Secret, no dupliques la clave.
+   No pongas esta clave en HTML, config.js, GitHub ni capturas.
+3. Si ya ejecutaste consulta-cedula.sql, NO hace falta repetirlo.
+   Si nunca lo ejecutaste, ejecútalo ANTES del siguiente complemento.
+   Ejecuta sql/cuota-invoka-ruc.sql. Resultado: false, false, true.
+   Esta migración reemplaza el control de consulta Invoka de la versión
+   anterior a nivel de las nuevas funciones, conserva las reservas
+   existentes y no cambia ninguna tabla de negocio.
+4. En Edge Functions > consultar-cedula > Code reemplaza index.ts por
+   supabase/functions/consultar-cedula/index.ts y Deploy updates.
+   No crees otra función con ese nombre. Mantén su ruta.
+5. En Edge Functions > Deploy a new function > Via Editor crea una
+   función llamada consultar-ruc, pega el contenido de
+   supabase/functions/consultar-ruc/index.ts y despliega.
+   Comprueba URL terminada en /functions/v1/consultar-ruc.
+   Las dos funciones verifican el JWT y vuelven a verificar la
+   sesión con Supabase Auth. No modifiques bright-endpoint.
+6. Abre index.html como siempre en tu PC, actualiza con Ctrl+F5 e
+   inicia sesión. También puedes usar un servidor local.
+
+PRUEBAS DE LAS CONSULTAS
+------------------------
+- Nueva auditoría: selecciona tipo de empresa y sector. Marca revisión
+  de tratamiento de datos, escribe un RUC autorizado, pulsa Consultar
+  RUC. La razón social se autocompleta. Datos tributarios disponibles
+  (tipo, estado, régimen, nombre comercial y dirección de matriz de
+  entidades jurídicas) se muestran si la API los proporciona. No se
+  confunde el lugar de la auditoría con la dirección registrada ni el
+  tipo tributario con el tipo institucional. El RUC es opcional al crear,
+  obligatorio al validar Datos Institucionales. Puedes escribir manualmente.
+- Datos Institucionales: si ya consultaste el RUC, se conserva el
+  resultado al crear la auditoría; también puedes consultar ahí. El
+  informe completo recoge los datos tributarios recuperados disponibles.
+  Nombre del encargado/gerente, correo, cargo, sector, tamaño, alcance
+  y demás datos continúan siendo manuales.
+- En Modalidad de Participación Auditora (interna o externa), consulta
+  la cédula del auditor asignado, con base legal y autorización. El
+  campo "Nombre completo consultado" se llena desde Invoka. Si los
+  nombres de la cuenta asignada están contenidos en el resultado
+  (sin considerar mayúsculas, acentos ni orden), puedes confirmar y
+  guardar: el nombre completo se incorpora al líder y los informes.
+  Si no coincide, se muestra el nombre, pero NO se permite asociarlo
+  a la auditoría ni cambiar la cuenta. Ajusta los perfiles con el
+  administrador si es necesario. Esta comparación no acredita identidad
+  ni demuestra que la cédula pertenece al titular de la cuenta.
+  No se almacena la cédula; solo nombre confirmado y UUID del perfil.
+- Los ayudantes no pueden ejecutar las consultas. Ninguna consulta
+  cambia el rol ni el usuario asociado a una auditoría.
+  Un cambio de datos, como antes, puede invalidar el acta y cronograma.
+
+Cuota: las dos rutas comparten 20 consultas exitosas mensuales de
+Invoka según su documentación. La app reserva un máximo de 20
+intentos por mes UTC y 3 por minuto por usuario; intentos anteriores
+de DatEcu no se contabilizan como Invoka, pero reservas anteriores de
+Invoka sí. Los intentos cuentan aunque fallen. Las consultas directas
+en PowerShell u otros sistemas usan la cuota del proveedor; no quedan
+contabilizadas por la app. No recargues saldo si deseas mantener
+pruebas gratuitas. El límite de la app no garantiza ausencia de
+cargos si usas saldo, cuentas compartidas u otras integraciones.
+No se reintenta automáticamente. No se registra la cédula ni fichas
+personales originales. La consulta no sustituye la revisión legal.
+Documentación: https://www.invoka.com.ec/docs
+
+Pruebas locales: flujo de roles, UI con respuestas ficticias, JWT/RPC
+simulados, límites, errores de ambas APIs, coincidencia del nombre
+y autocompletado del RUC. No se ejecutó el SQL en Supabase real,
+no se desplegó ninguna función, y el RUC no se consultó contra
+Invoka real. Tu prueba directa previa de cédula resultó exitosa.
+No hubo revisión visual en el navegador real. Verifica antes de
+compartir o subir a GitHub.
+
+INSTALACIÓN (NO BORRAR DATOS)
+----------------------------
+1. Extrae toda la carpeta del ZIP en una nueva ubicación. Conserva
+   la versión anterior como respaldo. No borres tablas ni cuentas.
+
+2. En tu Supabase personal, abre SQL Editor > New query.
+   Si ya ejecutaste este script en una versión anterior, omite este paso.
+   Si no, abre sql/seguimiento-seguro.sql, copia todo su contenido y
+   ejecútalo con Run. Al final deben salir tres valores true:
+   funcion_instalada | acceso_autenticado | anon_bloqueado.
+   Si ocurre algún error, detente: envía el mensaje para revisar.
+   El script agrega funciones y disparadores; no elimina registros.
+   Conserva las políticas RLS que ya tenías y verifica que coincidan
+   las tablas y columnas del proyecto personal. El SQL está en una
+   transacción; no hace falta rehacer el esquema.
+   Si ya ejecutaste sql/complemento-perfiles.sql anteriormente,
+   no necesitas ejecutarlo otra vez.
+
+3. Abre config.js y copia únicamente la URL y clave PUBLICABLE
+   de tu anterior config.js:
+       supabaseUrl: "https://TU-PROYECTO.supabase.co",
+       supabasePublishableKey: "sb_publishable_TU_CLAVE"
+   El tercer valor registrarUsuarioFuncion es "bright-endpoint",
+   que corresponde a la ruta que funcionó en tu proyecto personal.
+   No cambies la ruta salvo que despliegues otra función.
+   Si copias tu antiguo config.js completo, la ruta predeterminada
+   seguirá siendo bright-endpoint; los feriados adicionales serán [].
+   NO introduzcas claves secretas ni contraseñas en config.js.
+   No redespliegues tu Edge Function de registro: su código no cambió.
+   El código de servidor se conserva en supabase/functions para el equipo.
+
+4. Abre index.html directamente o con Live Server (Visual Studio Code) o servidor
+   local, por ejemplo desde una terminal en esta carpeta:
+       py -m http.server 8000
+   Luego entra en http://localhost:8000. También se puede usar
+   python -m http.server 8000. Necesitas conexión a internet para
+   las librerías CDN y Supabase. Usa Ctrl+F5 si hay caché.
+
+CAMBIOS
+-------
+- Se retiró el módulo de atajos, el exportador JSON y la lógica de
+  modalidad auditora mixta. Tipo de entidad mixta sigue disponible:
+  es distinto de una auditoría mixta.
+- El área siempre es TICs. Auditoría interna o externa únicamente.
+- Nueva auditoría: primero tipo y sector, luego datos de la empresa,
+  tamaño, modalidad, auditor (si eres administrador), lugar, fechas.
+- Plazos orientativos: micro 1 mes (conservado), pequeña 3 meses,
+  mediana 9 meses y grande 12 meses. Objetivos sugeridos: 16, 16,
+  31 y 40, respectivamente. Se ajustan en Datos Institucionales.
+  No son requisitos normativos de COBIT; son criterios del proyecto.
+- El nombre del auditor y los ayudantes activos se toman de los
+  perfiles y de las asignaciones de esa auditoría. No se precargan
+  todos los integrantes ni se registran usuarios ficticios nuevos.
+- Fases + actividades + calendario siguen juntos. Gantt web, PDF,
+  cálculo semanal y validación ahora agrupan por semanas calendario
+  (lunes-domingo), solo con días hábiles. Datos Institucionales muestra
+  también semanas equivalentes (días hábiles divididos por 5).
+- Feriados nacionales ordinarios: 2026, 2027, 2028 con días de
+  descanso trasladados. No incluye feriados locales ni disposiciones
+  extraordinarias: añadirlos manualmente a config.js mediante
+  feriadosAdicionales: ["2027-12-06"] (ejemplo si corresponde).
+  Actualiza el calendario si planeas años posteriores.
+- Los ayudantes pueden ver actividades asignadas antes de la firma,
+  pero no cambiar su estado, registrar observaciones ni adjuntar
+  evidencias de actividad hasta que el plan se valide y se cargue el
+  acta firmada. La validación en Supabase exige un archivo del acta
+  registrado y presente en Storage. No verifica criptográficamente
+  una firma ni que el contenido del archivo realmente esté firmado.
+- Si se modifica el período, las fases, las actividades, el equipo
+  o el alcance, se invalida la aprobación. No se elimina el historial,
+  el acta anterior ni evidencia previa. En auditorías anteriores
+  con equipo o modalidad desactualizada se necesitará una nueva acta.
+- Se conserva el formulario de protección de datos, pero la consulta
+  de cédula de Socket Studio no está integrada todavía.
+
+PRUEBA EN TU SUPABASE PERSONAL
+-----------------------------
+A. En el administrador, Gestión de usuarios: conserva las cuentas ya
+   creadas. Si vas a usar los nombres exactos, edita sus perfiles:
+   Auditores: Guanoluisa Jhonn, Tipán Gregory.
+   Ayudantes: Celi Stevenson, Vaca Kevin, Yugcha Bolívar.
+   No es necesario crear duplicados. Desactiva perfiles ficticios
+   de auditor/ayudante únicamente después de comprobar los accesos
+   nuevos y sin borrar cuentas relacionadas con auditorías.
+B. Registra una auditoría como auditor (o admin, asignando auditor).
+   En Equipo de auditoría asigna los ayudantes que correspondan.
+C. Abre la evaluación; completa Datos Institucionales. Comprueba los
+   nombres de equipo autocompletados. El flujo necesita un auditor y
+   al menos un ayudante activo asignado. Completa los datos y objetivos.
+D. Cronograma y diagrama de Gantt: configura fases, fechas y actividades.
+   Ten en cuenta la regla propia del proyecto de al menos una actividad
+   en cada semana calendario con días hábiles.
+E. Inicia sesión como ayudante antes de subir el acta: puede consultar,
+   pero no avanzar ni subir evidencias. En el admin/auditor, el estado
+   de las actividades debe estar bloqueado.
+F. Como auditor, valida el cronograma, descarga su PDF, y carga el
+   archivo debidamente firmado. Comprueba que el sistema confirma la
+   carga y habilita Seguimiento. Vuelve a iniciar sesión como ayudante
+   para probar el cambio de estado y la evidencia. Modifica una fase
+   o actividad como auditor y comprueba que el bloqueo se restablece.
+G. Comprueba que el registro administrativo sigue funcionando y que
+   auditores y ayudantes no tienen la sección Registrar usuario.
+   Usa datos ficticios o datos propios autorizados para las pruebas.
+
+REFERENCIAS DE PLANIFICACIÓN
+----------------------------
+COBIT Design Factors (ISACA):
+https://www.isaca.org/resources/news-and-trends/industry-news/2019/cobit-design-factors
+ISO 21502:2020, orientación de gestión de proyectos:
+https://www.iso.org/standard/74947.html
+ISO 19011:2026, orientación de auditoría de sistemas de gestión:
+https://www.iso.org/standard/19011
+Calendario 2026-2027, Ministerio de Producción:
+https://www.produccion.gob.ec/wp-content/uploads/2026/11/Calendario-feriados-nacionales-2025-2030-1.pdf
+Fechas 2028 reproducidas por Expreso:
+https://www.expreso.ec/actualidad/calendario-de-feriados-en-ecuador-fechas-y-dias-de-descanso-hasta-el-2030-255534.html
+
+PUBLICACIÓN EN GITHUB PAGES
+---------------------------
+El frontend puede seguir en GitHub Pages. La función de registro
+debe existir en el Supabase del equipo, no dentro de Pages. Cambia
+registrarUsuarioFuncion a su ruta real, por ejemplo registrar-usuario,
+y ejecuta el SQL complementario también allí tras revisar el esquema
+y respaldar datos. No publiques config con claves privadas.
+
+PRUEBAS REALIZADAS
+------------------
+Sintaxis JavaScript, estructura del HTML, flujo de los tres roles con
+Supabase simulado, plazos, semanas y feriados trasladados, clasificación
+de empresa, equipo vinculado, bloqueo/habilitación simulados, registro
+administrativo, evidencias y guardado. No se ejecutó el SQL en una
+instancia real de PostgreSQL/Supabase ni se desplegó el proyecto del
+equipo. No se realizó revisión visual en navegador real. Es imprescindible
+hacer las pruebas A-G en tu proyecto personal antes de publicar.
