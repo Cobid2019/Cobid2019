@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Seguimiento · COBIT® 2019</title>
+  <link rel="icon" href="assets/images/marca.svg">
+  <link rel="stylesheet" href="assets/css/utilidades.css">
+  <link rel="stylesheet" href="assets/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/auditoria.css">
+  <link rel="stylesheet" href="assets/css/roles.css">
+  <link rel="stylesheet" href="assets/css/interfaz.css">
+  <script defer src="config.js"></script>
+  <script defer src="assets/vendor/supabase.js"></script>
+  <script defer src="assets/vendor/fullcalendar.js"></script>
+  <script defer src="assets/vendor/chart.umd.js"></script>
+  <script defer src="assets/vendor/jspdf.js"></script>
+  <script defer src="assets/vendor/autotable.js"></script>
+  <script defer src="assets/vendor/sweetalert2.js"></script>
+  <script defer src="assets/js/rutas.js"></script>
+  <script defer src="assets/js/modelo.js"></script>
+  <script defer src="assets/js/alcance.js"></script>
+  <script defer src="assets/js/fechas.js"></script>
+  <script defer src="assets/js/dominios.js"></script>
+  <script defer src="assets/js/evaluacion.js"></script>
+  <script defer src="assets/js/borradores.js"></script>
+  <script defer src="assets/js/asignacion.js"></script>
+  <script defer src="assets/js/navegacion.js"></script>
+  <script defer src="assets/js/consultas.js"></script>
+  <script defer src="assets/js/institucion.js"></script>
+  <script defer src="assets/js/cronograma.js"></script>
+  <script defer src="assets/js/seguimiento.js"></script>
+  <script defer src="assets/js/acta.js"></script>
+  <script defer src="assets/js/informes.js"></script>
+  <script defer src="assets/js/interfaz.js"></script>
+  <script defer src="assets/js/sesion.js"></script>
+  <script defer src="assets/js/repositorio.js"></script>
+  <script defer src="assets/js/panel.js"></script>
+  <script defer src="assets/js/auditorias.js"></script>
+  <script defer src="assets/js/actividades.js"></script>
+  <script defer src="assets/js/usuarios.js"></script>
+  <link rel="stylesheet" href="assets/css/plan.css">
+  <script defer src="assets/js/planificacion.js"></script>
+  <link rel="stylesheet" href="assets/css/estados.css">
+  <script defer src="assets/js/estados.js"></script>
+  <script defer src="assets/js/eventos.js"></script>
+</head>
+<body class="roles-overlay bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+  <div id="inicio-carga" role="status">Abriendo COBIT® 2019…</div>
+  <noscript>Activa JavaScript para utilizar la plataforma.</noscript>
+  <!-- Plantilla de esta sección. Los marcadores se completan desde assets/js. -->
+  <script type="text/x-template" id="vista">
+<section id="view-sec3" class="workspace-view hidden space-y-5"><div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5"><h1 class="text-lg font-extrabold">4. Seguimiento de la auditoría</h1><p class="text-xs text-slate-500">Consulta el avance de los objetivos COBIT y gestiona las actividades del cronograma en el tablero Scrum.</p></div>
+        <section id="objective-tracking" class="objective-tracking" aria-labelledby="tracking-title"><div class="tracking-heading"><div><span class="tracking-kicker">Avance de evaluación</span><h2 id="tracking-title" class="tracking-title">Seguimiento de objetivos</h2><p class="tracking-description">Visualiza el avance y selecciona una categoría para consultar sus objetivos.</p></div><button type="button" id="tracking-toggle-list" class="tracking-show-all" aria-expanded="false" aria-controls="tracking-results">Ver listado de objetivos</button></div><div class="tracking-layout"><div class="tracking-overview"><div id="tracking-donut" class="tracking-donut" role="img"><div class="tracking-donut-inner"><strong id="tracking-percent">0 %</strong><span>evaluados</span></div></div><div class="tracking-overview-text"><strong id="tracking-progress">0 de 40</strong><span>objetivos completados</span><p id="tracking-pending" class="tracking-description">40 pendientes</p></div></div><div><div id="tracking-filters" class="tracking-filters" aria-label="Filtrar objetivos por resultado"></div><p class="tracking-legend-note">Los resultados corresponden únicamente a objetivos completados; los borradores siguen como pendientes. «No aplica» cuenta como evaluado.</p></div></div><div id="tracking-results" class="tracking-results" hidden><div class="tracking-results-header"><h3 id="tracking-list-title">Todos los objetivos</h3><button type="button" id="tracking-show-all" class="tracking-show-all">Ver todos</button></div><p class="tracking-legend-note">Selecciona un objetivo accesible para abrir su ficha. Los bloqueados se habilitan según el avance.</p><div id="tracking-list" class="tracking-list"></div></div></section>
+        <!-- Tablero Scrum Jira Arrastrable por Fases y Estados -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold flex items-center gap-2">
+                <i class="fa-brands fa-jira text-indigo-600"></i> Tablero Scrum de Fases y Actividades (Arrastrable)
+              </h2>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Actualiza el estado con la lista o arrastra la tarjeta entre columnas de su misma fase. Para agregar, editar o eliminar actividades, ve a Cronograma y Gantt.</p>
+            </div>
+          </div>
+          <div id="weekly-coverage-banner" class="p-3 rounded-xl border text-xs"></div>
+          <div class="space-y-4" id="jira-board-columns"></div>
+        </div>
+
+      </section>
+  </script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url(../fonts/dm-sans.woff2) format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root {
+  --tinta: #111f40;
+  --violeta: #5644ed;
+  --texto: #51607a;
+}
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  color: var(--tinta);
+  letter-spacing: -0.015em;
+}
+a,
+a:hover {
+  color: inherit;
+  text-decoration: none;
+}
+.ancho {
+  width: min(86%, 1210px);
+  margin: auto;
+}
+.portada {
+  color: white;
+  position: relative;
+  background:
+    linear-gradient(90deg, #061638ce 0%, #0b1e4990 39%, #08163910 73%),
+    url(../images/arquitectura.webp) center 43% / cover;
+}
+.navbar {
+  padding: 26px 0;
+  border-bottom: 1px solid #ffffff20;
+}
+.navbar .ancho,
+.marca,
+.acceso,
+.acciones,
+.acciones a,
+footer .ancho,
+footer a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.marca {
+  font-weight: 770;
+  font-size: 24px;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+.navbar-collapse {
+  justify-content: center;
+  gap: clamp(24px, 3vw, 52px);
+  font-size: 15px;
+  font-weight: 560;
+}
+.navbar-collapse a {
+  color: #e3ebfa;
+  position: relative;
+  padding: 10px 0;
+}
+.navbar-collapse a:hover,
+.navbar-collapse a[aria-current] {
+  color: #fff;
+}
+.navbar-collapse a[aria-current]:after {
+  content: "";
+  position: absolute;
+  background: #87dcff;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  height: 2px;
+}
+.boton-menu {
+  display: none;
+  border: none;
+  background: none;
+  color: white;
+  font-size: 26px;
+}
+.acceso {
+  border: 1px solid #ffffff91;
+  font-size: 15px;
+  padding: 12px 21px;
+  border-radius: 999px;
+  font-weight: 640;
+  background: #0b164636;
+  transition: 0.2s;
+}
+.acceso:hover {
+  background: white;
+  color: var(--tinta);
+}
+.acceso i {
+  font-size: 14px;
+}
+.presentacion {
+  padding-top: clamp(90px, 8vw, 145px);
+  padding-bottom: clamp(145px, 13vw, 235px);
+}
+.rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 12px;
+  font-weight: 780;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  color: var(--violeta);
+}
+.rotulo:before {
+  content: "";
+  width: 35px;
+  height: 2px;
+  background: currentColor;
+}
+.portada .rotulo {
+  color: #98e6ff;
+}
+h1 {
+  font-weight: 740;
+  font-size: clamp(64px, 6.2vw, 103px);
+  line-height: 1.015;
+  letter-spacing: -0.065em;
+  margin: 24px 0;
+}
+h1 span {
+  color: #ace6ff;
+  background: linear-gradient(95deg, #a4ebff 0, #a9c8ff 54%, #c7aeff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.presentacion p {
+  font-size: clamp(18px, 1.5vw, 22px);
+  max-width: 26em;
+  line-height: 1.52;
+  color: #dce7fb;
+  margin: 0;
+}
+.acciones {
+  margin-top: 38px;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.acciones a {
+  font-size: 16px;
+  font-weight: 620;
+  gap: 10px;
+}
+.acciones i {
+  font-size: 19px;
+}
+.acciones .entrar {
+  background: var(--violeta);
+  border-radius: 999px;
+  padding: 17px 28px;
+  box-shadow: 0 8px 38px #281da25c;
+  gap: 22px;
+  transition: 0.2s;
+}
+.acciones .entrar:hover {
+  background: #705aff;
+  transform: translateY(-2px);
+}
+.acciones a:not(.entrar):hover {
+  color: #9ee4ff;
+}
+.ola {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(60px, 7vw, 138px);
+  pointer-events: none;
+}
+section {
+  padding: 95px 0;
+  scroll-margin: 14px;
+}
+.pasos {
+  padding-top: 45px;
+}
+h2 {
+  font-size: clamp(37px, 3.45vw, 62px);
+  line-height: 1.075;
+  letter-spacing: -0.055em;
+  margin: 14px 0 40px;
+  font-weight: 740;
+}
+.tres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+.tres article {
+  padding: 30px;
+  border: 1px solid #e2e6f1;
+  border-radius: 21px;
+  box-shadow: 0 10px 30px #00123606;
+}
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24px;
+  color: #a1acc9;
+  font-weight: 580;
+}
+.tres i {
+  display: grid;
+  place-items: center;
+  background: #eeecff;
+  color: #5c49ed;
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  font-size: 24px;
+}
+.tres article:nth-child(2) i {
+  background: #e0f4ff;
+  color: #197ac0;
+}
+.tres article:nth-child(3) i {
+  background: #dbf7f4;
+  color: #15857c;
+}
+h3 {
+  font-size: 24px;
+  font-weight: 710;
+  letter-spacing: -0.04em;
+  margin: 26px 0 12px;
+}
+section p,
+.accordion-body {
+  font-size: 17px;
+  color: var(--texto);
+  line-height: 1.62;
+  margin: 0;
+}
+.dominios {
+  background: #f2f5fd;
+}
+.dominios .ancho {
+  display: grid;
+  grid-template-columns: 0.86fr 1.4fr;
+  gap: 8%;
+  align-items: start;
+}
+.dominios h2 {
+  margin-bottom: 20px;
+}
+.accordion {
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+  padding: 10px 24px;
+}
+.accordion-button,
+.accordion-button:not(.collapsed) {
+  padding: 22px 4px;
+  background: white;
+  box-shadow: none;
+  color: var(--tinta);
+  gap: 14px;
+  letter-spacing: -0.025em;
+  font-size: 18px;
+  font-weight: 660;
+}
+.accordion-button span {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  border-radius: 6px;
+  background: #f0eeff;
+  color: var(--violeta);
+  padding: 7px;
+  width: 50px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.accordion-body {
+  padding: 0 12px 26px 68px;
+  font-size: 16px;
+}
+.accordion-item {
+  border-color: #e4e8f2;
+}
+.accordion-button:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #61cdfa;
+  outline-offset: 2px;
+}
+.equipo article {
+  border: none;
+  border-radius: 0;
+  border-left: 1px solid #dfe6f2;
+  box-shadow: none;
+  padding: 5px 28px;
+}
+footer {
+  background: #0c1d3d;
+  color: white;
+  padding: 45px 0;
+}
+footer span {
+  color: #bbc8e1;
+  font-size: 14px;
+}
+footer a:last-child {
+  margin-left: auto;
+}
+@media (max-width: 991px) {
+  .navbar {
+    padding: 18px 0;
+  }
+  .navbar .ancho {
+    flex-wrap: wrap;
+    width: 90%;
+  }
+  .navbar-collapse {
+    order: 4;
+    flex-basis: 100%;
+  }
+  .navbar-collapse a {
+    display: block;
+    width: max-content;
+  }
+  .acceso {
+    margin-left: auto;
+    font-size: 14px;
+    padding: 10px 15px;
+  }
+  .boton-menu {
+    display: block;
+    order: 3;
+  }
+  .tres,
+  .dominios .ancho {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .portada {
+    background-position: 63% center;
+  }
+  .presentacion {
+    padding-top: 95px;
+    padding-bottom: 155px;
+  }
+  .presentacion p {
+    max-width: 430px;
+  }
+  .equipo article {
+    padding: 16px 25px;
+  }
+  section {
+    padding: 65px 0;
+  }
+  footer span {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .ancho {
+    width: 89%;
+  }
+  .marca {
+    font-size: 17px;
+    gap: 8px;
+  }
+  .marca img {
+    width: 34px;
+    height: 34px;
+  }
+  .navbar .ancho {
+    gap: 6px;
+  }
+  .acceso {
+    font-size: 12px;
+    padding: 9px 13px;
+    gap: 0;
+  }
+  .acceso i {
+    display: none;
+  }
+  .boton-menu {
+    padding: 0 2px;
+  }
+  .presentacion {
+    padding-top: 88px;
+    padding-bottom: 165px;
+  }
+  .portada {
+    background-image:
+      linear-gradient(116deg, #071735ed 15%, #0c2053b8 60%, #151a4c30),
+      url(../images/arquitectura.webp);
+    background-position: 58% center;
+  }
+  h1 {
+    font-size: 10.5vw;
+    margin: 20px 0;
+    line-height: 1.075;
+  }
+  .rotulo {
+    font-size: 10px;
+  }
+  .presentacion p {
+    font-size: 17px;
+  }
+  .acciones {
+    gap: 22px;
+    align-items: start;
+    flex-direction: column;
+    margin-top: 30px;
+  }
+  .acciones .entrar {
+    padding: 14px 22px;
+  }
+  .acciones a {
+    font-size: 15px;
+  }
+  .pasos {
+    padding-top: 32px;
+  }
+  h2 {
+    font-size: 34px;
+    margin-bottom: 28px;
+  }
+  .tres {
+    gap: 16px;
+  }
+  .tres article {
+    padding: 24px;
+  }
+  .accordion {
+    padding: 4px 14px;
+  }
+  .accordion-button,
+  .accordion-button:not(.collapsed) {
+    font-size: 15px;
+    gap: 9px;
+  }
+  .accordion-body {
+    padding: 0 3px 20px;
+    font-size: 15px;
+  }
+  footer a:last-child {
+    font-size: 13px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

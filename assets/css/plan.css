@@ -1,0 +1,135 @@
+div.swal2-container {
+  z-index: 200000 !important;
+}
+.plan-strip,
+.plan-info,
+.plan-id-link,
+.plan-days,
+.plan-item,
+.plan-form,
+.plan-id {
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.plan-strip,
+.plan-info,
+.plan-id-link {
+  border: 1px solid #cfd8ea;
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin: 10px 0;
+  background: #eef3fc;
+  color: #233b66;
+}
+.plan-strip,
+.plan-id {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+}
+.plan-strip:empty {
+  display: none;
+}
+.plan-info.good {
+  background: #effcf5;
+  color: #115a45;
+  border-color: #b2ebd5;
+}
+.plan-info.warn {
+  background: #fff8e9;
+  color: #83410d;
+  border-color: #f2d39e;
+}
+.plan-gap,
+.plan-info .rb-actions,
+.plan-item .rb-actions {
+  margin-top: 14px;
+}
+.plan-id .rb-label,
+.plan-consent {
+  flex: 1 1 200px;
+}
+.plan-consent {
+  font-size: 12px;
+}
+.plan-consent input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+.plan-id-link {
+  margin-top: -5px;
+  margin-bottom: 20px;
+}
+.plan-id-link form {
+  padding-top: 10px;
+}
+.plan-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #dce3ef;
+}
+.plan-item.rb-card {
+  padding: 16px;
+}
+.plan-item p {
+  margin: 4px 0;
+}
+.plan-item summary,
+.plan-id-link summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.plan-item summary:focus-visible,
+.plan-id-link summary:focus-visible {
+  outline: 2px solid #4f46e5;
+}
+.plan-days,
+.plan-form label {
+  display: block;
+  text-align: left;
+  font-weight: 600;
+}
+.plan-days input,
+.plan-form select,
+.plan-form input,
+.plan-form textarea {
+  display: block;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #bac7d8;
+  border-radius: 9px;
+  margin: 5px 0 12px;
+  font: inherit;
+  color: #1f2b42;
+  background: white;
+}
+.plan-form textarea {
+  min-height: 86px;
+  resize: vertical;
+}
+.plan-form small {
+  display: block;
+  text-align: left;
+  font-size: 12px;
+}
+.plan-form .plan-info {
+  font-weight: 600;
+}
+.plan-info.full {
+  grid-column: 1/-1;
+  align-self: center;
+  margin: 4px 0;
+}
+@media (max-width: 600px) {
+  .plan-strip .rb-actions,
+  .plan-strip .rb-btn {
+    width: 100%;
+  }
+  .plan-strip,
+  .plan-info {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,280 @@
+/* Candados comunes en navegación y objetivos. */
+body .fa-lock {
+  color: #7c8798 !important;
+}
+.ge-modal,
+.ge-contract {
+  --ge-bg: #fff;
+  --ge-border: #d7deea;
+  --ge-text: #202c40;
+  --ge-muted: #526379;
+  --ge-alt: #f3f5fb;
+  --ge-warn: #fff7e7;
+  --ge-warn-text: #884418;
+  --ge-brand: #4941bd;
+}
+.dark .ge-modal,
+.dark .ge-contract {
+  --ge-bg: #141e31;
+  --ge-border: #3c4a61;
+  --ge-text: #f0f4ff;
+  --ge-muted: #bdc9de;
+  --ge-alt: #202c42;
+  --ge-warn: #3a291f;
+  --ge-warn-text: #ffdb9b;
+  --ge-brand: #b6b4ff;
+}
+.ge-modal.swal2-popup {
+  border-radius: 20px;
+  background: var(--ge-bg);
+  color: var(--ge-text);
+  padding: 23px 26px 22px;
+  text-align: left;
+  max-width: 100%;
+  box-shadow: 0 18px 72px #09152738;
+}
+.ge-modal h2.swal2-title {
+  padding: 0;
+  text-align: left;
+  font-size: 21px;
+  line-height: 1.3;
+  color: inherit;
+}
+.ge-modal .swal2-html-container {
+  margin: 16px 0 0;
+  padding: 0;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  color: inherit;
+}
+.ge-modal .swal2-actions {
+  margin: 19px 0 0;
+  gap: 9px;
+  justify-content: flex-end;
+  flex-direction: row-reverse;
+}
+.ge-modal .swal2-styled {
+  margin: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 10px;
+  padding: 11px 17px;
+}
+.ge-modal .swal2-cancel {
+  border: 1px solid var(--ge-border);
+  background: var(--ge-bg);
+  color: var(--ge-text);
+}
+.ge-modal .swal2-confirm {
+  background: #5145dd;
+  color: white;
+}
+.ge-modal .swal2-confirm.ge-danger {
+  background: #b42739;
+}
+.ge-modal .swal2-validation-message {
+  margin: 12px 0 0 !important;
+  background: var(--ge-warn);
+  color: var(--ge-warn-text);
+  font-size: 13px;
+  border-radius: 9px;
+}
+.ge-body,
+.ge-contract {
+  display: grid;
+  gap: 14px;
+  line-height: 1.5;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ge-body > * {
+  min-width: 0;
+}
+.ge-modal p,
+.ge-contract p {
+  font-weight: 400;
+  margin: 0;
+}
+.ge-summary,
+.ge-contract,
+.ge-entry {
+  padding: 15px;
+  border: 1px solid var(--ge-border);
+  border-radius: 13px;
+  background: var(--ge-bg);
+  color: var(--ge-text);
+}
+.ge-summary p,
+.ge-contract p,
+.ge-entry p,
+.ge-body small {
+  color: var(--ge-muted);
+  font-size: 13px;
+}
+.ge-contract legend {
+  font-weight: 700;
+  padding: 0 6px;
+  font-size: 13px;
+}
+.ge-top,
+.ge-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+}
+.ge-top strong {
+  font-size: 16px;
+}
+.ge-top span,
+.ge-pending {
+  color: var(--ge-brand, #4041ab);
+  background: var(--ge-alt, #eeeefe);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+}
+.ge-pending {
+  display: inline-block;
+  margin-top: 8px;
+}
+.ge-stats {
+  margin-top: 12px;
+  border-top: 1px solid var(--ge-border);
+  padding-top: 10px;
+  font-size: 12px;
+  color: var(--ge-muted);
+}
+.ge-stats div {
+  flex: 1;
+  align-self: flex-start;
+}
+.ge-stats b {
+  display: block;
+  color: var(--ge-text);
+  font-size: 16px;
+}
+.ge-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ge-body label,
+.ge-contract label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+.ge-body [hidden],
+.ge-contract [hidden] {
+  display: none !important;
+}
+.ge-grid select,
+.ge-grid input,
+.ge-contract input,
+.ge-body textarea,
+.ge-body input[type="file"] {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--ge-border);
+  border-radius: 9px;
+  background-color: var(--ge-bg);
+  color: var(--ge-text);
+  font: inherit;
+  font-weight: 450;
+  line-height: 1.55;
+  resize: vertical;
+}
+.ge-grid select {
+  appearance: auto;
+}
+.ge-body :focus-visible,
+.ge-contract :focus-visible {
+  outline: 2px solid #7669f3;
+  outline-offset: 1px;
+}
+.ge-body label.ge-check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 500;
+}
+.ge-check input {
+  accent-color: #5145dd;
+  width: 17px;
+  height: 17px;
+  margin: 1px 0;
+  flex-shrink: 0;
+}
+.ge-note {
+  padding: 12px 14px;
+  background: var(--ge-alt);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.ge-warn {
+  color: var(--ge-warn-text);
+  background: var(--ge-warn);
+  border-left: 3px solid #de902b;
+}
+.ge-note p + p,
+.ge-note strong + p,
+.ge-entry p {
+  margin-top: 4px;
+}
+.ge-note a,
+.ge-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ge-link {
+  display: block;
+  color: var(--ge-brand);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 6px;
+  text-align: left;
+}
+.ge-entry b {
+  display: block;
+  margin-top: 10px;
+}
+.ge-entry .ge-text {
+  white-space: pre-wrap;
+  color: var(--ge-text);
+}
+@media (max-width: 540px) {
+  .ge-modal.swal2-popup {
+    padding: 17px 14px;
+  }
+  .ge-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ge-summary,
+  .ge-contract {
+    padding: 11px;
+  }
+  .ge-stats {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .ge-stats b {
+    font-size: 14px;
+  }
+  .ge-modal .swal2-styled {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+}
